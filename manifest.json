@@ -1,0 +1,31 @@
+{
+  "name": "MANGA OCEAN \u2013 ENGLISH VOCABULARY TRAINER",
+  "short_name": "Manga Ocean",
+  "description": "Self-paced English vocabulary trainer with 8 practice modes, Spaced Repetition System, daily journal, and performance analytics.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b192c",
+  "theme_color": "#0f4c81",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

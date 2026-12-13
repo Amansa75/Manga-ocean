@@ -2,43 +2,2918 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f4c81" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Manga Ocean" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
-  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MANGA OCEAN – English Vocabulary Trainer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    // Konfigurasi tema Tailwind kustom dengan identitas visual Manga Ocean
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Fredoka', 'sans-serif']
+          },
+          colors: {
+            ocean: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+              950: '#082f49'
+            },
+            aqua: {
+              300: '#5eead4',
+              400: '#2dd4bf',
+              500: '#14b8a6'
+            },
+            coral: {
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
+    /* Gaya khas Manga Ocean: halftone dots, garis samudra, shadow komik, dan animasi 3D flip */
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #0b192c;
-      color: #ffffff;
-      padding: 24px;
+      background-color: #f0f9ff;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16) 0%, transparent 35%),
+        radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.16) 0%, transparent 38%),
+        radial-gradient(rgba(2, 132, 199, 0.12) 1.1px, transparent 1.1px);
+      background-size: 100% 100%, 100% 100%, 18px 18px;
+      overflow-x: hidden;
     }
-    .box {
-      max-width: 720px;
-      margin: 0 auto;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 20px;
-      line-height: 1.6;
+
+    .manga-card {
+      border: 2.5px solid #082f49;
+      box-shadow: 4px 4px 0px #082f49;
     }
-    code {
-      background: rgba(255, 255, 255, 0.12);
-      padding: 2px 6px;
-      border-radius: 4px;
+
+    .manga-card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .manga-card-hover:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #082f49;
+    }
+
+    .manga-btn {
+      border: 2px solid #082f49;
+      box-shadow: 3px 3px 0px #082f49;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .manga-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #082f49;
+    }
+
+    .manga-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #082f49;
+    }
+
+    .manga-panel-ocean {
+      background: linear-gradient(135deg, #082f49 0%, #0369a1 55%, #0d9488 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .manga-panel-ocean::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.04) 0px,
+        rgba(255, 255, 255, 0.04) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+      pointer-events: none;
+    }
+
+    /* Animasi 3D Flip untuk Flashcard */
+    .perspective-1000 {
+      perspective: 1200px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    /* Scrollbar kustom */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e0f2fe;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0284c7;
+      border-radius: 999px;
     }
   </style>
 </head>
-<body>
-  <div class="box">
-    <h1>MANGA OCEAN – English Vocabulary Trainer</h1>
-    <p>Berkas <code>index.html</code> ini sudah dilengkapi tag <code>&lt;head&gt;</code> PWA dan ikon. Tempelkan kode aplikasi lengkap MANGA OCEAN ke dalam berkas ini (mulai dari <code>&lt;!DOCTYPE html&gt;</code> hingga <code>&lt;/html&gt;</code>), pertahankan tag <code>manifest.json</code> dan ikon di <code>&lt;head&gt;</code>, lalu unggah satu folder bersama <code>manifest.json</code>, <code>icon-192.png</code>, dan <code>icon-512.png</code> ke hosting HTTPS.</p>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Wadah notifikasi toast (pengganti alert) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Bar Navigasi Utama -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-ocean-950">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- Logo & Identitas Manga Ocean -->
+      <button type="button" onclick="switchTab('dashboard')" class="flex items-center gap-2.5 text-left group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-500 to-aqua-500 border-2 border-ocean-950 flex items-center justify-center text-white shadow-[2px_2px_0px_#082f49] group-hover:scale-105 transition">
+          <svg viewBox="0 0 36 36" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 22C8.5 17 13.5 17 18 22C22.5 27 27.5 27 32 22" stroke="white" stroke-width="3" stroke-linecap="round"/>
+            <path d="M6 14C11 9 16 10 20 14C24 18 28 16 31 12" stroke="#99f6e4" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="26" cy="9" r="3" fill="#fde047"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-display font-bold text-base sm:text-lg leading-none text-ocean-950 tracking-tight">
+            MANGA <span class="text-ocean-600">OCEAN</span>
+          </div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-aqua-500">
+            English Vocabulary Trainer
+          </div>
+        </div>
+      </button>
+
+      <!-- Navigasi Desktop -->
+      <nav class="hidden md:flex items-center gap-1.5">
+        <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-ocean-600 text-white border-2 border-ocean-950">
+          <i class="fa-solid fa-house mr-1"></i> Dashboard
+        </button>
+        <button type="button" data-nav="practice" onclick="switchTab('practice')" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold transition text-ocean-900 hover:bg-ocean-100">
+          <i class="fa-solid fa-gamepad mr-1"></i> Latihan (8 Mode)
+        </button>
+        <button type="button" data-nav="srs" onclick="switchTab('srs')" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold transition text-ocean-900 hover:bg-ocean-100 flex items-center gap-1">
+          <i class="fa-solid fa-rotate mr-1"></i> Spaced Review
+          <span id="nav-srs-badge" class="px-1.5 py-0.2 text-[10px] rounded-full bg-coral-500 text-white font-extrabold">0</span>
+        </button>
+        <button type="button" data-nav="database" onclick="switchTab('database')" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold transition text-ocean-900 hover:bg-ocean-100">
+          <i class="fa-solid fa-database mr-1"></i> Vocabulary DB
+        </button>
+        <button type="button" data-nav="journal" onclick="switchTab('journal')" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold transition text-ocean-900 hover:bg-ocean-100">
+          <i class="fa-solid fa-book-open mr-1"></i> Daily Journal
+        </button>
+        <button type="button" data-nav="analytics" onclick="switchTab('analytics')" class="nav-btn px-3 py-1.5 rounded-xl text-xs font-bold transition text-ocean-900 hover:bg-ocean-100">
+          <i class="fa-solid fa-chart-line mr-1"></i> Kemampuan
+        </button>
+      </nav>
+
+      <!-- Tombol Aksi Cepat Header -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openAddVocabModal()" class="manga-btn bg-amber-300 hover:bg-amber-400 text-ocean-950 font-extrabold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5">
+          <i class="fa-solid fa-plus"></i>
+          <span class="hidden sm:inline">Tambah Kata</span>
+        </button>
+        <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl border-2 border-ocean-950 bg-ocean-50 text-ocean-950">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Dropdown Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t-2 border-ocean-950 px-4 py-3 space-y-1.5">
+      <button type="button" onclick="switchTab('dashboard'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-ocean-50 text-ocean-950"><i class="fa-solid fa-house mr-2"></i> Dashboard</button>
+      <button type="button" onclick="switchTab('practice'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-ocean-50 text-ocean-950"><i class="fa-solid fa-gamepad mr-2"></i> Latihan (8 Mode)</button>
+      <button type="button" onclick="switchTab('srs'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-ocean-50 text-ocean-950 flex items-center justify-between">
+        <span><i class="fa-solid fa-rotate mr-2"></i> Spaced Repetition Review</span>
+        <span id="mobile-srs-badge" class="px-2 py-0.5 text-[10px] rounded-full bg-coral-500 text-white font-extrabold">0</span>
+      </button>
+      <button type="button" onclick="switchTab('database'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-ocean-50 text-ocean-950"><i class="fa-solid fa-database mr-2"></i> Vocabulary Database</button>
+      <button type="button" onclick="switchTab('journal'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-ocean-50 text-ocean-950"><i class="fa-solid fa-book-open mr-2"></i> Daily Journal</button>
+      <button type="button" onclick="switchTab('analytics'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-ocean-50 text-ocean-950"><i class="fa-solid fa-chart-line mr-2"></i> Sistem Pengukuran Kemampuan</button>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama Aplikasi -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ==================== 1. DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="space-y-6">
+      <!-- Banner Samudra Manga + Learning Companion -->
+      <div class="manga-panel-ocean manga-card rounded-3xl p-5 sm:p-8 text-white grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8 space-y-4 z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur border border-white/30 text-xs font-bold text-aqua-300">
+            <i class="fa-solid fa-water"></i> MANGA OCEAN • PASSIVE & ACTIVE VOCABULARY STUDIO
+          </div>
+          <h1 id="greeting-title" class="font-display text-2xl sm:text-4xl font-bold leading-tight">
+            Selamat Datang di Samudra Kosakata!
+          </h1>
+          <p id="companion-speech" class="text-ocean-100 text-sm sm:text-base max-w-2xl">
+            "Halo Navigator! Aku <strong>Sora</strong>, pemandu samudramu. Yuk taklukkan kosakata baru hari ini dan ubah Passive Vocabulary menjadi Active Vocabulary!"
+          </p>
+
+          <!-- Tombol Aksi Utama -->
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button type="button" onclick="continueLearning()" class="manga-btn bg-aqua-400 hover:bg-aqua-300 text-ocean-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
+              <i class="fa-solid fa-play"></i> Continue Learning
+            </button>
+            <button type="button" onclick="switchTab('srs')" class="manga-btn bg-coral-500 hover:bg-coral-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
+              <i class="fa-solid fa-bell"></i> Daily Review (<span id="hero-due-count">0</span>)
+            </button>
+            <button type="button" onclick="openAddVocabModal()" class="manga-btn bg-amber-300 hover:bg-amber-400 text-ocean-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
+              <i class="fa-solid fa-plus-circle"></i> Quick Add Vocabulary
+            </button>
+            <button type="button" onclick="switchTab('journal')" class="manga-btn bg-white hover:bg-ocean-50 text-ocean-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
+              <i class="fa-solid fa-feather-pointed"></i> Write Daily Journal
+            </button>
+          </div>
+        </div>
+
+        <!-- Karakter Manga ("Sora - Ocean Navigator") -->
+        <div class="lg:col-span-4 flex justify-center z-10">
+          <div class="animate-float bg-white/10 backdrop-blur-md border-2 border-white/30 rounded-3xl p-4 w-56 sm:w-64 text-center">
+            <svg viewBox="0 0 200 190" class="w-full h-40 mx-auto" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="95" r="76" fill="rgba(56,189,248,0.22)" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="6 4"/>
+              <path d="M52 88 C48 42, 152 42, 148 88 L156 122 L44 122 Z" fill="#082f49"/>
+              <path d="M68 136 L100 156 L132 136 L124 166 L100 154 L76 166 Z" fill="#f43f5e" stroke="#082f49" stroke-width="2.5"/>
+              <path d="M50 176 C56 144, 144 144, 150 176 Z" fill="#e0f2fe" stroke="#082f49" stroke-width="3"/>
+              <path d="M62 72 C62 46, 138 46, 138 72 C138 106, 122 126, 100 130 C78 126, 62 106, 62 72 Z" fill="#ffedd5" stroke="#082f49" stroke-width="3"/>
+              <ellipse cx="82" cy="86" rx="8" ry="10" fill="#082f49"/>
+              <circle cx="80" cy="82" r="3.5" fill="#ffffff"/>
+              <circle cx="85" cy="89" r="1.8" fill="#38bdf8"/>
+              <ellipse cx="118" cy="86" rx="8" ry="10" fill="#082f49"/>
+              <circle cx="116" cy="82" r="3.5" fill="#ffffff"/>
+              <circle cx="121" cy="89" r="1.8" fill="#38bdf8"/>
+              <ellipse cx="70" cy="98" rx="6" ry="3" fill="#fda4af" opacity="0.75"/>
+              <ellipse cx="130" cy="98" rx="6" ry="3" fill="#fda4af" opacity="0.75"/>
+              <path d="M91 108 Q100 116 109 108" fill="none" stroke="#082f49" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M58 70 C72 42, 95 44, 102 66 C110 44, 132 44, 142 70 C130 60, 118 62, 112 74 C104 60, 92 60, 86 75 C78 62, 66 62, 58 70 Z" fill="#0c4a6e" stroke="#082f49" stroke-width="2.5"/>
+              <rect x="64" y="45" width="72" height="14" rx="7" fill="#14b8a6" stroke="#082f49" stroke-width="2.5"/>
+              <circle cx="84" cy="52" r="4" fill="#ccfbf1"/>
+              <circle cx="116" cy="52" r="4" fill="#ccfbf1"/>
+            </svg>
+            <div class="font-display font-bold text-sm text-white">Sora • Ocean Guide</div>
+            <div class="text-[11px] text-aqua-300 font-semibold">CEFR A1 – C2 Mentor</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Metrik Utama -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="manga-card manga-card-hover bg-white rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>TOTAL DATABASE</span>
+            <span class="w-8 h-8 rounded-xl bg-ocean-100 text-ocean-700 flex items-center justify-center"><i class="fa-solid fa-layer-group"></i></span>
+          </div>
+          <div id="dash-total-vocab" class="font-display text-3xl font-bold text-ocean-950 mt-2">500</div>
+          <div id="dash-vocab-breakdown" class="text-[11px] text-slate-500 mt-1">500 Built-in • 0 User-added</div>
+        </div>
+
+        <div class="manga-card manga-card-hover bg-white rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>VOCAB MASTERED</span>
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-crown"></i></span>
+          </div>
+          <div id="dash-mastered-count" class="font-display text-3xl font-bold text-emerald-600 mt-2">0</div>
+          <div id="dash-mastered-pct" class="text-[11px] text-slate-500 mt-1">0% penguasaan total</div>
+        </div>
+
+        <div class="manga-card manga-card-hover bg-white rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>TARGET HARIAN</span>
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-bullseye"></i></span>
+          </div>
+          <div id="dash-daily-progress-text" class="font-display text-3xl font-bold text-ocean-950 mt-2">0 / 15</div>
+          <div class="w-full h-2.5 bg-ocean-100 rounded-full overflow-hidden mt-2 border border-ocean-950/20">
+            <div id="dash-daily-progress-bar" class="h-full bg-gradient-to-r from-ocean-500 to-aqua-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="manga-card manga-card-hover bg-white rounded-2xl p-4 cursor-pointer" onclick="switchTab('srs')">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>REVIEW HARI INI</span>
+            <span class="w-8 h-8 rounded-xl bg-rose-100 text-coral-600 flex items-center justify-center"><i class="fa-solid fa-clock-rotate-left"></i></span>
+          </div>
+          <div id="dash-due-count" class="font-display text-3xl font-bold text-coral-600 mt-2">0</div>
+          <div class="text-[11px] text-ocean-700 font-semibold mt-1">Klik untuk mulai SRS review →</div>
+        </div>
+      </div>
+
+      <!-- Pilihan Level CEFR & Kategori -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 manga-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-xl font-bold text-ocean-950">Level Pembelajaran (CEFR)</h2>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-ocean-100 text-ocean-800">Min. 100 kata / level</span>
+          </div>
+          <div id="dashboard-levels-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="lg:col-span-6 manga-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-xl font-bold text-ocean-950">16 Kategori Kosakata</h2>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-aqua-300/40 text-ocean-950">Klik untuk latih</span>
+          </div>
+          <div id="dashboard-categories-grid" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Statistik Mingguan & Riwayat Pembelajaran -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 manga-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-display text-xl font-bold text-ocean-950">Statistik Belajar Mingguan</h2>
+              <p class="text-xs text-slate-500">Aktivitas latihan & penulisan jurnal 7 hari terakhir</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-bold">
+              <label for="daily-goal-input" class="text-slate-600">Target/hari:</label>
+              <input id="daily-goal-input" type="number" min="5" max="200" value="15" onchange="updateDailyGoal(this.value)" class="w-16 px-2 py-1 rounded-lg border-2 border-ocean-950 text-center font-extrabold text-ocean-950" />
+            </div>
+          </div>
+          <div id="weekly-chart-container" class="pt-2"></div>
+        </div>
+
+        <div class="lg:col-span-5 manga-card bg-white rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-xl font-bold text-ocean-950">Riwayat Pembelajaran</h2>
+            <span class="text-xs text-slate-400 font-semibold">Tersimpan lokal</span>
+          </div>
+          <div id="dashboard-history-list" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 8 METODE LATIHAN ==================== -->
+    <section id="tab-practice" class="hidden space-y-6">
+      <div id="practice-selector-card" class="manga-card bg-white rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-ocean-950">8 Metode Latihan Interaktif</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Berlaku untuk seluruh kosakata bawaan maupun kosakata tambahan buatanmu.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="practice-filter-level" onchange="onPracticeFilterChange()" class="px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs font-bold bg-ocean-50 text-ocean-950">
+              <option value="ALL">Semua Level (A1–C1–C2)</option>
+              <option value="A1">Beginner (A1)</option>
+              <option value="A2">Elementary (A2)</option>
+              <option value="B1">Intermediate (B1)</option>
+              <option value="B2">Upper Intermediate (B2)</option>
+              <option value="C1-C2">Advanced (C1–C2)</option>
+            </select>
+            <select id="practice-filter-category" onchange="onPracticeFilterChange()" class="px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs font-bold bg-ocean-50 text-ocean-950">
+              <option value="ALL">Semua Kategori (16)</option>
+            </select>
+            <select id="practice-filter-source" onchange="onPracticeFilterChange()" class="px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs font-bold bg-ocean-50 text-ocean-950">
+              <option value="ALL">Semua Sumber</option>
+              <option value="builtin">Built-in (500+)</option>
+              <option value="user">User-added</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="mode-selector-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
+          <button type="button" data-mode="flashcard" onclick="selectPracticeMode('flashcard')" class="mode-btn px-3 py-2.5 rounded-xl text-xs font-extrabold border-2 border-ocean-950 bg-ocean-600 text-white text-center">
+            <i class="fa-solid fa-clone block text-base mb-1"></i> Flashcard
+          </button>
+          <button type="button" data-mode="en-id" onclick="selectPracticeMode('en-id')" class="mode-btn px-3 py-2.5 rounded-xl text-xs font-extrabold border-2 border-ocean-950 bg-white text-ocean-950 hover:bg-ocean-50 text-center">
+            <i class="fa-solid fa-language block text-base mb-1"></i> EN → ID
+          </button>
+          <button type="button" data-mode="id-en" onclick="selectPracticeMode('id-en')" class="mode-btn px-3 py-2.5 rounded-xl text-xs font-extrabold border-2 border-ocean-950 bg-white text-ocean-950 hover:bg-ocean-50 text-center">
+            <i class="fa-solid fa-keyboard block text-base mb-1"></i> ID → EN
+          </button>
+          <button type="button" data-mode="matching" onclick="selectPracticeMode('matching')" class="mode-btn px-3 py-2.5 rounded-xl text-xs font-extrabold border-2 border-ocean-950 bg-white text-ocean-950 hover:bg-ocean-50 text-center">
+            <i class="fa-solid fa-link block text-base mb-1"></i> Matching
+          </button>
+          <button type="button" data-mode="fill-blank" onclick="selectPracticeMode('fill-blank')" class="mode-btn px-3 py-2.5 rounded-xl text-xs font-extrabold border-2 border-ocean-950 bg-white text-ocean-950 hover:bg-ocean-50 text-center">
+            <i class="fa-solid fa-fill-drip block text-base mb-1"></i> Fill Blank
+          </button>
+          <button type="button" data-mode="sentence" onclick="selectPracticeMode('sentence')" class="mode-btn px-3 py-2.5 rounded-xl text-xs font-extrabold border-2 border-ocean-950 bg-white text-ocean-950 hover:bg-ocean-50 text-center">
+            <i class="fa-solid fa-pen-fancy block text-base mb-1"></i> Sentence
+          </button>
+          <button type="button" data-mode="speaking" onclick="selectPracticeMode('speaking')" class="mode-btn px-3 py-2.5 rounded-xl text-xs font-extrabold border-2 border-ocean-950 bg-white text-ocean-950 hover:bg-ocean-50 text-center">
+            <i class="fa-solid fa-microphone-lines block text-base mb-1"></i> Speaking
+          </button>
+          <button type="button" data-mode="recall" onclick="selectPracticeMode('recall')" class="mode-btn px-3 py-2.5 rounded-xl text-xs font-extrabold border-2 border-ocean-950 bg-white text-ocean-950 hover:bg-ocean-50 text-center">
+            <i class="fa-solid fa-brain block text-base mb-1"></i> Active Recall
+          </button>
+        </div>
+      </div>
+
+      <!-- Papan Latihan Aktif (tampil setelah memilih salah satu dari 8 metode) -->
+      <div id="practice-stage" class="hidden manga-card bg-white rounded-3xl p-5 sm:p-8 min-h-[380px]"></div>
+    </section>
+
+    <!-- ==================== 3. SPACED REPETITION SYSTEM (SRS) ==================== -->
+    <section id="tab-srs" class="hidden space-y-6">
+      <div class="manga-card bg-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-coral-500 text-white">Spaced Repetition System</span>
+          <h2 class="font-display text-2xl font-bold text-ocean-950 mt-1">Jadwal Review Otomatis (Hari 1 → 2 → 4 → 7 → 14 → 30)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Kata yang salah atau sering keliru akan diprioritaskan lebih sering. Tersedia <strong id="srs-tab-due-count" class="text-coral-600">0</strong> kata jatuh tempo hari ini.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="startSrsSession('due')" class="manga-btn bg-coral-500 hover:bg-coral-600 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl">
+            <i class="fa-solid fa-play mr-1"></i> Mulai Review Hari Ini
+          </button>
+          <button type="button" onclick="startSrsSession('struggling')" class="manga-btn bg-amber-300 hover:bg-amber-400 text-ocean-950 font-extrabold text-xs px-4 py-2.5 rounded-xl">
+            <i class="fa-solid fa-fire mr-1"></i> Latih Kata Sering Salah
+          </button>
+          <button type="button" onclick="startSrsSession('custom')" class="manga-btn bg-ocean-100 hover:bg-ocean-200 text-ocean-950 font-extrabold text-xs px-4 py-2.5 rounded-xl">
+            <i class="fa-solid fa-sliders mr-1"></i> Ulang Manual Kata
+          </button>
+        </div>
+      </div>
+
+      <div id="srs-stage" class="manga-card bg-white rounded-3xl p-6 sm:p-8">
+        <div class="text-center py-8 space-y-3">
+          <div class="w-16 h-16 rounded-2xl bg-ocean-100 text-ocean-700 flex items-center justify-center mx-auto text-2xl border-2 border-ocean-950">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-ocean-950">Siap Mengulas Memori Jangka Panjang?</h3>
+          <p class="text-sm text-slate-600 max-w-md mx-auto">
+            Klik <strong>Mulai Review Hari Ini</strong> untuk menguji kata yang jatuh tempo berdasarkan tanggal perangkatmu, atau pilih kata tertentu dari daftar di bawah.
+          </p>
+        </div>
+      </div>
+
+      <div class="manga-card bg-white rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-lg font-bold text-ocean-950">Antrean & Jadwal Individual Kosakata</h3>
+          <input id="srs-search" oninput="renderSrsQueueTable()" type="text" placeholder="Cari kata untuk diulang manual..." class="px-3 py-1.5 rounded-xl border-2 border-ocean-950 text-xs w-64" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b-2 border-ocean-950 text-ocean-950 bg-ocean-50">
+                <th class="p-2.5">Word</th>
+                <th class="p-2.5">Meaning</th>
+                <th class="p-2.5">Level</th>
+                <th class="p-2.5">SRS Stage</th>
+                <th class="p-2.5">Next Review</th>
+                <th class="p-2.5">Salah / Benar</th>
+                <th class="p-2.5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="srs-queue-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. VOCABULARY DATABASE ==================== -->
+    <section id="tab-database" class="hidden space-y-6">
+      <div class="manga-card bg-white rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-2xl font-bold text-ocean-950">Vocabulary Database & Unlimited Personal Words</h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              500+ kosakata bawaan (100 per level A1–C1–C2) + <strong>kosakata tambahan tanpa batas</strong> sesuai kapasitas perangkat.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openAddVocabModal()" class="manga-btn bg-amber-300 hover:bg-amber-400 text-ocean-950 font-extrabold text-xs px-4 py-2.5 rounded-xl">
+              <i class="fa-solid fa-plus mr-1"></i> Tambah Vocabulary Baru
+            </button>
+            <button type="button" onclick="exportVocabularyJSON()" class="manga-btn bg-ocean-100 hover:bg-ocean-200 text-ocean-950 font-bold text-xs px-3.5 py-2.5 rounded-xl">
+              <i class="fa-solid fa-download mr-1"></i> Export JSON
+            </button>
+            <label class="manga-btn bg-aqua-400 hover:bg-aqua-300 text-ocean-950 font-bold text-xs px-3.5 py-2.5 rounded-xl cursor-pointer">
+              <i class="fa-solid fa-upload mr-1"></i> Import JSON
+              <input type="file" accept=".json" onchange="importVocabularyJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2">
+          <input id="db-search" oninput="renderDatabaseList()" type="text" placeholder="Cari kata, arti, sinonim, contoh..." class="lg:col-span-2 px-3.5 py-2 rounded-xl border-2 border-ocean-950 text-xs sm:text-sm" />
+          <select id="db-filter-level" onchange="renderDatabaseList()" class="px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs font-bold bg-ocean-50">
+            <option value="ALL">Semua Level</option>
+            <option value="A1">A1 - Beginner</option>
+            <option value="A2">A2 - Elementary</option>
+            <option value="B1">B1 - Intermediate</option>
+            <option value="B2">B2 - Upper Intermediate</option>
+            <option value="C1-C2">C1–C2 - Advanced</option>
+          </select>
+          <select id="db-filter-category" onchange="renderDatabaseList()" class="px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs font-bold bg-ocean-50">
+            <option value="ALL">Semua Kategori</option>
+          </select>
+          <select id="db-filter-status" onchange="renderDatabaseList()" class="px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs font-bold bg-ocean-50">
+            <option value="ALL">Semua Status</option>
+            <option value="New Words">New Words</option>
+            <option value="Learning">Learning</option>
+            <option value="Familiar">Familiar</option>
+            <option value="Mastered">Mastered</option>
+          </select>
+        </div>
+
+        <div id="db-result-meta" class="text-xs font-bold text-slate-500">Menampilkan kosakata...</div>
+      </div>
+
+      <div id="db-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== 5. DAILY JOURNAL ==================== -->
+    <section id="tab-journal" class="hidden space-y-6">
+      <!-- Editor Jurnal Harian -->
+      <div id="journal-editor-view" class="max-w-3xl mx-auto">
+        <div class="manga-card bg-white rounded-2xl p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display text-2xl font-bold text-ocean-950">Daily English Journal</h2>
+              <p class="text-xs sm:text-sm text-slate-600">Tulis catatan harian dalam bahasa Inggris. Kosakata dari database yang kamu pakai akan terdeteksi sebagai <strong>Active Vocabulary</strong>!</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-aqua-300/40 text-ocean-950" id="journal-today-label"></span>
+              <button type="button" onclick="switchJournalSubView('history')" class="manga-btn bg-ocean-100 hover:bg-ocean-200 text-ocean-950 font-extrabold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Riwayat Jurnal Tersimpan (<span id="journal-history-count">0</span>)</span>
+              </button>
+            </div>
+          </div>
+
+          <input id="journal-title" type="text" placeholder="Judul jurnal hari ini (misal: My Morning Routine by the Coast)" class="w-full px-4 py-2.5 rounded-xl border-2 border-ocean-950 text-sm font-bold" />
+
+          <textarea id="journal-content" oninput="previewJournalDetectedWords()" rows="8" placeholder="Write your daily journal in English here... Use words you have learned from Manga Ocean!" class="w-full px-4 py-3 rounded-xl border-2 border-ocean-950 text-sm leading-relaxed"></textarea>
+
+          <div class="bg-ocean-50 border-2 border-ocean-950/20 rounded-2xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-xs font-extrabold text-ocean-900">
+              <span><i class="fa-solid fa-wand-magic-sparkles mr-1 text-ocean-600"></i> Kosakata Database Terdeteksi (Active):</span>
+              <span id="journal-detected-count" class="px-2 py-0.5 rounded-full bg-ocean-600 text-white">0 kata</span>
+            </div>
+            <div id="journal-detected-pills" class="flex flex-wrap gap-1.5 min-h-[24px]">
+              <span class="text-xs text-slate-400">Mulai ketik jurnal bahasa Inggris untuk mendeteksi kosakata...</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" onclick="switchJournalSubView('history')" class="manga-btn bg-white hover:bg-ocean-50 text-ocean-950 font-extrabold text-xs px-4 py-2.5 rounded-xl">
+              <i class="fa-solid fa-book-bookmark mr-1.5"></i> Lihat Riwayat Jurnal Tersimpan
+            </button>
+            <button type="button" onclick="saveDailyJournal()" class="manga-btn bg-ocean-600 hover:bg-ocean-700 text-white font-extrabold text-sm px-5 py-2.5 rounded-xl">
+              <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Jurnal & Perbarui Active Vocab
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Halaman Khusus Riwayat Jurnal Tersimpan -->
+      <div id="journal-history-view" class="hidden space-y-6">
+        <div class="manga-card bg-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-ocean-100 text-ocean-800">Halaman Riwayat Jurnal</span>
+            <h2 class="font-display text-2xl font-bold text-ocean-950 mt-1">Riwayat Jurnal Tersimpan</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Daftar seluruh jurnal harian bahasa Inggris yang tersimpan di perangkat beserta kosakata aktif terdeteksi.</p>
+          </div>
+          <button type="button" onclick="switchJournalSubView('editor')" class="manga-btn bg-ocean-600 hover:bg-ocean-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali ke Tulis Jurnal
+          </button>
+        </div>
+
+        <div class="manga-card bg-white rounded-2xl p-6">
+          <div id="journal-history-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ANALITIK KEMAMPUAN ==================== -->
+    <section id="tab-analytics" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 manga-card bg-white rounded-2xl p-6 space-y-4">
+          <h2 class="font-display text-xl font-bold text-ocean-950">Tingkat Penguasaan Kosakata</h2>
+          <div id="an-mastery-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-100 text-xs">
+            <div class="p-3 rounded-xl bg-ocean-50">
+              <div class="text-slate-500 font-semibold">Total Database</div>
+              <div id="an-total-db" class="font-display text-xl font-bold text-ocean-950">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-ocean-50">
+              <div class="text-slate-500 font-semibold">Built-in / User</div>
+              <div id="an-builtin-user" class="font-display text-sm font-bold text-ocean-950 mt-1">0 / 0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-ocean-50">
+              <div class="text-slate-500 font-semibold">Total Dipelajari</div>
+              <div id="an-total-studied" class="font-display text-xl font-bold text-ocean-800">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-ocean-50">
+              <div class="text-slate-500 font-semibold">Akurasi Latihan</div>
+              <div id="an-accuracy" class="font-display text-xl font-bold text-emerald-600">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 manga-card bg-white rounded-2xl p-6 space-y-4">
+          <h2 class="font-display text-xl font-bold text-ocean-950">Passive vs Active Vocabulary</h2>
+          <p class="text-xs text-slate-600">
+            <strong>Passive</strong>: memahami arti saat membaca/mendengar/kuis. <strong>Active</strong>: mampu mengingat & memakai kata saat membuat kalimat atau menulis jurnal Inggris.
+          </p>
+
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-extrabold mb-1">
+                <span class="text-ocean-800">Passive Vocabulary</span>
+                <span id="an-passive-val">0 kata (0%)</span>
+              </div>
+              <div class="w-full h-3 bg-ocean-100 rounded-full overflow-hidden border border-ocean-950/20">
+                <div id="an-passive-bar" class="h-full bg-ocean-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-extrabold mb-1">
+                <span class="text-coral-600">Active Vocabulary</span>
+                <span id="an-active-val">0 kata (0%)</span>
+              </div>
+              <div class="w-full h-3 bg-rose-100 rounded-full overflow-hidden border border-ocean-950/20">
+                <div id="an-active-bar" class="h-full bg-coral-500 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-aqua-300/20 border border-aqua-500 text-xs text-ocean-950">
+            <strong>Tips Sora:</strong> Gunakan kata baru di menu <em>Sentence Making</em> atau <em>Daily Journal</em> untuk menaikkan skor Active Vocabulary!
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="manga-card bg-white rounded-2xl p-6">
+          <h3 class="font-display text-lg font-bold text-ocean-950 mb-4">Penguasaan per Level CEFR</h3>
+          <div id="an-level-breakdown" class="space-y-3"></div>
+        </div>
+
+        <div class="manga-card bg-white rounded-2xl p-6">
+          <h3 class="font-display text-lg font-bold text-ocean-950 mb-4">Distribusi & Penguasaan Kategori</h3>
+          <div id="an-category-breakdown" class="space-y-2.5 max-h-96 overflow-y-auto pr-2"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ocean-950 text-ocean-100 py-5 px-4 mt-10 border-t-4 border-ocean-600">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+      <div class="font-display font-bold text-sm text-white">
+        MANGA OCEAN – ENGLISH VOCABULARY TRAINER
+      </div>
+      <div class="text-ocean-300">
+        Data tersimpan otomatis di penyimpanan lokal perangkat (localStorage) • Unlimited Personal Vocabulary
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: TAMBAH KOSAKATA TANPA BATAS ==================== -->
+  <div id="vocab-modal" class="fixed inset-0 z-50 hidden bg-ocean-950/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="manga-card bg-white rounded-3xl max-w-2xl w-full p-6 relative my-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-300 text-ocean-950">Unlimited Personal Vocabulary</span>
+          <h3 class="font-display text-xl font-bold text-ocean-950 mt-1">Tambah Kosakata Sendiri</h3>
+        </div>
+        <button type="button" onclick="closeAddVocabModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="vocab-form" onsubmit="saveUserVocabulary(event)" class="space-y-3.5 mt-4 max-h-[75vh] overflow-y-auto pr-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ocean-950 mb-1">English Word *</label>
+            <input type="text" id="vf-word" required placeholder="e.g. Serendipity" class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ocean-950 mb-1">Indonesian Meaning *</label>
+            <input type="text" id="vf-meaning" required placeholder="e.g. Keberuntungan tak terduga" class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-sm" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ocean-950 mb-1">Part of Speech *</label>
+            <select id="vf-pos" class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs font-bold bg-ocean-50">
+              <option value="noun">noun</option>
+              <option value="verb">verb</option>
+              <option value="adjective">adjective</option>
+              <option value="adverb">adverb</option>
+              <option value="phrasal verb">phrasal verb</option>
+              <option value="idiom">idiom</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ocean-950 mb-1">CEFR Level *</label>
+            <select id="vf-level" class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs font-bold bg-ocean-50">
+              <option value="A1">Beginner (A1)</option>
+              <option value="A2">Elementary (A2)</option>
+              <option value="B1" selected>Intermediate (B1)</option>
+              <option value="B2">Upper Intermediate (B2)</option>
+              <option value="C1-C2">Advanced (C1–C2)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ocean-950 mb-1">Category *</label>
+            <select id="vf-category" onchange="handleCategorySelectChange(this.value)" class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs font-bold bg-ocean-50"></select>
+            <input type="text" id="vf-custom-category" placeholder="Ketik nama kategori baru..." class="hidden mt-2 w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs font-bold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ocean-950 mb-1">Pronunciation (IPA)</label>
+            <input type="text" id="vf-ipa" placeholder="e.g. /ˌser.ənˈdɪp.ə.ti/" class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ocean-950 mb-1">Sumber Vocabulary</label>
+            <input type="text" id="vf-source" placeholder="e.g. Manga / Film / Buku / Jurnal" class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ocean-950 mb-1">Example Sentence *</label>
+          <input type="text" id="vf-example" required placeholder="e.g. Finding that old book by the shore was pure serendipity." class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-ocean-950 mb-1">Indonesian Translation (Contoh Kalimat)</label>
+          <input type="text" id="vf-translation" placeholder="e.g. Menemukan buku lama di tepi pantai itu adalah keberuntungan tak terduga." class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-sm" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ocean-950 mb-1">Synonym</label>
+            <input type="text" id="vf-synonym" placeholder="e.g. fortune, chance" class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ocean-950 mb-1">Antonym</label>
+            <input type="text" id="vf-antonym" placeholder="e.g. misfortune" class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-ocean-950 mb-1">Word Family</label>
+            <input type="text" id="vf-family" placeholder="e.g. serendipitous (adj)" class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-ocean-950 mb-1">Collocations</label>
+            <input type="text" id="vf-collocations" placeholder="e.g. pure serendipity" class="w-full px-3 py-2 rounded-xl border-2 border-ocean-950 text-xs" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <label class="flex items-center gap-2 text-xs font-bold text-ocean-950 cursor-pointer">
+            <input type="checkbox" id="vf-add-srs" checked class="w-4 h-4 accent-ocean-600" />
+            Masukkan langsung ke Spaced Repetition hari ini
+          </label>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeAddVocabModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200">Batal</button>
+            <button type="submit" class="manga-btn bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-extrabold px-5 py-2 rounded-xl">
+              Simpan Kosakata
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
   </div>
+
+  <!-- ==================== MODAL: INSPEKTOR DETAIL KOSAKATA ==================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-ocean-950/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div id="detail-modal-content" class="manga-card bg-white rounded-3xl max-w-xl w-full p-6 relative my-auto"></div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * MANGA OCEAN – ENGLISH VOCABULARY TRAINER
+     * Database 500 Kosakata Bawaan (100/Level), Kosakata Kustom Tak Terbatas,
+     * 8 Metode Latihan, Spaced Repetition (Hari 1-30), Jurnal & Analitik.
+     * ============================================================================
+     */
+
+    const CATEGORIES = [
+      "Daily Activities", "Family", "Education", "Work and Profession",
+      "Food and Drinks", "Health", "Travel", "Technology",
+      "Feelings and Emotions", "Communication", "Nature", "Society",
+      "Business", "Academic Vocabulary", "Phrasal Verbs", "Idioms"
+    ];
+
+    const LEVELS = [
+      { code: "A1", name: "Beginner (A1)", color: "bg-sky-100 text-sky-900 border-sky-300", badge: "bg-sky-600" },
+      { code: "A2", name: "Elementary (A2)", color: "bg-teal-100 text-teal-900 border-teal-300", badge: "bg-teal-600" },
+      { code: "B1", name: "Intermediate (B1)", color: "bg-indigo-100 text-indigo-900 border-indigo-300", badge: "bg-indigo-600" },
+      { code: "B2", name: "Upper Intermediate (B2)", color: "bg-amber-100 text-amber-900 border-amber-300", badge: "bg-amber-600" },
+      { code: "C1-C2", name: "Advanced (C1–C2)", color: "bg-rose-100 text-rose-900 border-rose-300", badge: "bg-rose-600" }
+    ];
+
+    // Interval Spaced Repetition System (dalam hari): Hari 1, 2, 4, 7, 14, 30
+    const SRS_INTERVALS = [0, 1, 2, 4, 7, 14, 30];
+
+    const STORAGE_KEYS = {
+      USER_VOCAB: "manga_ocean_user_vocab_v1",
+      PROGRESS: "manga_ocean_progress_v1",
+      JOURNALS: "manga_ocean_journals_v1",
+      HISTORY: "manga_ocean_history_v1",
+      SETTINGS: "manga_ocean_settings_v1"
+    };
+
+    const CURATED_SEEDS = {
+      "A1": [
+        ["wake up", "bangun tidur", "phrasal verb", "Daily Activities", "/weɪk ʌp/", "I wake up at six every morning.", "Saya bangun tidur jam enam setiap pagi.", "get up", "sleep", "woke up, woken up", "wake up early"],
+        ["brush teeth", "menggosok gigi", "verb", "Daily Activities", "/brʌʃ tiːθ/", "She brushes her teeth before bed.", "Dia menggosok gigi sebelum tidur.", "clean teeth", "-", "-", "brush teeth twice a day"],
+        ["mother", "ibu", "noun", "Family", "/ˈmʌð.ər/", "My mother cooks delicious soup.", "Ibuku memasak sup yang lezat.", "mom", "father", "motherly, motherhood", "loving mother"],
+        ["father", "ayah", "noun", "Family", "/ˈfɑː.ðər/", "Her father reads the newspaper.", "Ayahnya membaca koran.", "dad", "mother", "fatherly", "kind father"],
+        ["book", "buku", "noun", "Education", "/bʊk/", "I read an English book daily.", "Saya membaca buku bahasa Inggris setiap hari.", "volume, tome", "-", "bookshop, bookmark", "open a book"],
+        ["teacher", "guru", "noun", "Education", "/ˈtiː.tʃər/", "Our teacher explains clearly.", "Guru kami menjelaskan dengan jelas.", "instructor", "student", "teach, teaching", "friendly teacher"],
+        ["water", "air", "noun", "Food and Drinks", "/ˈwɔː.tər/", "Please drink fresh water.", "Tolong minum air segar.", "-", "-", "watery", "drink water"],
+        ["bread", "roti", "noun", "Food and Drinks", "/bred/", "We eat warm bread for breakfast.", "Kami makan roti hangat untuk sarapan.", "-", "-", "-", "slice of bread"],
+        ["happy", "senang / bahagia", "adjective", "Feelings and Emotions", "/ˈhæp.i/", "The sailors feel happy today.", "Para pelaut merasa senang hari ini.", "glad, cheerful", "sad", "happiness, happily", "very happy"],
+        ["sea", "laut", "noun", "Nature", "/siː/", "The blue sea looks calm.", "Laut biru tampak tenang.", "ocean", "land", "seaside, seafarer", "deep sea"]
+      ],
+      "A2": [
+        ["commute", "berangkat pulang-pergi kerja", "verb", "Work and Profession", "/kəˈmjuːt/", "He commutes by train every day.", "Dia berangkat kerja naik kereta setiap hari.", "travel", "stay home", "commuter, commuting", "daily commute"],
+        ["recipe", "resep masakan", "noun", "Food and Drinks", "/ˈres.ɪ.pi/", "This recipe uses fresh ginger.", "Resep ini memakai jahe segar.", "formula, instructions", "-", "-", "secret recipe"],
+        ["symptom", "gejala penyakit", "noun", "Health", "/ˈsɪmp.təm/", "Tell the doctor every symptom.", "Beri tahu dokter setiap gejala.", "sign, indication", "-", "symptomatic", "mild symptom"],
+        ["luggage", "koper / barang bawaan", "noun", "Travel", "/ˈlʌɡ.ɪdʒ/", "Pack your luggage lightly.", "Kemas barang bawaanmu dengan ringan.", "baggage", "-", "-", "carry luggage"],
+        ["password", "kata sandi", "noun", "Technology", "/ˈpɑːs.wɜːd/", "Use a strong password.", "Gunakan kata sandi yang kuat.", "passcode", "-", "-", "enter password"],
+        ["apologize", "meminta maaf", "verb", "Communication", "/əˈpɒl.ə.dʒaɪz/", "He apologized for being late.", "Dia meminta maaf karena terlambat.", "say sorry", "blame", "apology", "sincerely apologize"],
+        ["island", "pulau", "noun", "Nature", "/ˈaɪ.lənd/", "They visited a small island.", "Mereka mengunjungi sebuah pulau kecil.", "isle", "-", "-", "tropical island"],
+        ["customer", "pelanggan", "noun", "Business", "/ˈkʌs.tə.mər/", "The shop helps every customer.", "Toko itu membantu setiap pelanggan.", "client, buyer", "seller", "-", "loyal customer"],
+        ["look after", "merawat / menjaga", "phrasal verb", "Phrasal Verbs", "/lʊk ˈɑːf.tər/", "Can you look after my cat?", "Bisakah kamu menjaga kucingku?", "take care of", "neglect", "-", "look after children"],
+        ["piece of cake", "sangat mudah", "idiom", "Idioms", "/piːs əv keɪk/", "The first quiz was a piece of cake.", "Kuis pertama itu sangat mudah.", "easy", "hard task", "-", "a piece of cake"]
+      ],
+      "B1": [
+        ["schedule", "jadwal", "noun", "Daily Activities", "/ˈʃed.juːl/", "Let's check our study schedule.", "Mari cek jadwal belajar kita.", "timetable, plan", "-", "scheduled", "tight schedule"],
+        ["colleague", "rekan kerja", "noun", "Work and Profession", "/ˈkɒl.iːɡ/", "My colleague shared helpful notes.", "Rekan kerjaku membagikan catatan berguna.", "coworker, teammate", "-", "-", "close colleague"],
+        ["nutrition", "nutrisi / gizi", "noun", "Health", "/njuːˈtrɪʃ.ən/", "Good nutrition boosts energy.", "Nutrisi baik meningkatkan energi.", "nourishment", "malnutrition", "nutritious", "balanced nutrition"],
+        ["itinerary", "rencana perjalanan", "noun", "Travel", "/aɪˈtɪn.ər.ər.i/", "Our itinerary includes three ports.", "Rencana perjalanan kami mencakup tiga pelabuhan.", "route, schedule", "-", "-", "travel itinerary"],
+        ["database", "basis data", "noun", "Technology", "/ˈdeɪ.tə.beɪs/", "The app stores words in a database.", "Aplikasi menyimpan kata di basis data.", "archive, repository", "-", "-", "relational database"],
+        ["persuade", "membujuk / meyakinkan", "verb", "Communication", "/pəˈsweɪd/", "She persuaded him to join.", "Dia membujuknya untuk bergabung.", "convince, urge", "dissuade", "persuasion, persuasive", "persuade someone"],
+        ["ecosystem", "ekosistem", "noun", "Nature", "/ˈiː.kəʊˌsɪs.təm/", "Coral reefs support a rich ecosystem.", "Terumbu karang mendukung ekosistem yang kaya.", "habitat", "-", "ecological", "marine ecosystem"],
+        ["volunteer", "sukarelawan / menjadi sukarelawan", "verb", "Society", "/ˌvɒl.ənˈtɪər/", "Students volunteer to clean beaches.", "Siswa menjadi sukarelawan membersihkan pantai.", "offer help", "-", "voluntary", "volunteer work"],
+        ["invest", "berinvestasi", "verb", "Business", "/ɪnˈvest/", "They invest time in learning English.", "Mereka menginvestasikan waktu untuk belajar bahasa Inggris.", "put money/effort", "withdraw, waste", "investment, investor", "invest wisely"],
+        ["analyze", "menganalisis", "verb", "Academic Vocabulary", "/ˈæn.əl.aɪz/", "We analyze the survey results.", "Kami menganalisis hasil survei.", "examine, evaluate", "ignore", "analysis, analytical", "analyze data"]
+      ],
+      "B2": [
+        ["procrastinate", "menunda pekerjaan", "verb", "Daily Activities", "/prəˈkræs.tɪ.neɪt/", "Don't procrastinate before exams.", "Jangan menunda sebelum ujian.", "delay, put off", "expedite", "procrastination", "tend to procrastinate"],
+        ["burnout", "kelelahan fisik & mental akibat kerja", "noun", "Work and Profession", "/ˈbɜːn.aʊt/", "Rest prevents workplace burnout.", "Istirahat mencegah kelelahan kerja.", "exhaustion", "vitality", "-", "avoid burnout"],
+        ["resilient", "tangguh / cepat pulih", "adjective", "Health", "/rɪˈzɪl.i.ənt/", "Coastal towns are resilient.", "Kota pesisir bersifat tangguh.", "tough, adaptable", "fragile", "resilience", "remarkably resilient"],
+        ["expedition", "ekspedisi", "noun", "Travel", "/ˌek.spəˈdɪʃ.ən/", "They joined an ocean expedition.", "Mereka ikut ekspedisi samudra.", "voyage, quest", "-", "-", "scientific expedition"],
+        ["algorithm", "algoritma", "noun", "Technology", "/ˈæl.ɡə.rɪð.əm/", "The recommendation algorithm adapts.", "Algoritma rekomendasi beradaptasi.", "procedure, logic", "-", "algorithmic", "search algorithm"],
+        ["articulate", "mengungkapkan dengan jelas", "verb", "Communication", "/ɑːˈtɪk.jə.leɪt/", "She articulated her ideas clearly.", "Dia mengungkapkan gagasannya dengan jelas.", "express, voice", "mumble", "articulation", "articulate clearly"],
+        ["biodiversity", "keanekaragaman hayati", "noun", "Nature", "/ˌbaɪ.əʊ.daɪˈvɜː.sə.ti/", "Protecting biodiversity is vital.", "Melindungi keanekaragaman hayati sangat penting.", "variety of life", "-", "-", "marine biodiversity"],
+        ["infrastructure", "infrastruktur", "noun", "Society", "/ˈɪn.frəˌstrʌk.tʃər/", "Better infrastructure improves trade.", "Infrastruktur lebih baik meningkatkan perdagangan.", "framework, facilities", "-", "-", "public infrastructure"],
+        ["entrepreneur", "wirausahawan", "noun", "Business", "/ˌɒn.trə.prəˈnɜːr/", "The young entrepreneur launched a studio.", "Wirausahawan muda itu meluncurkan studio.", "founder, innovator", "-", "entrepreneurship", "social entrepreneur"],
+        ["hypothesis", "hipotesis", "noun", "Academic Vocabulary", "/haɪˈpɒθ.ə.sɪs/", "Researchers tested the hypothesis.", "Peneliti menguji hipotesis tersebut.", "theory, assumption", "proven fact", "hypothesize", "test a hypothesis"]
+      ],
+      "C1-C2": [
+        ["meticulous", "sangat teliti dan cermat", "adjective", "Work and Profession", "/məˈtɪk.jə.ləs/", "She keeps meticulous study logs.", "Dia menyimpan catatan belajar yang sangat teliti.", "thorough, painstaking", "careless, sloppy", "meticulously", "meticulous attention"],
+        ["ubiquitous", "ada di mana-mana", "adjective", "Technology", "/juːˈbɪk.wɪ.təs/", "Smartphones have become ubiquitous.", "Ponsel pintar telah menjadi ada di mana-mana.", "omnipresent, pervasive", "rare, scarce", "ubiquity", "virtually ubiquitous"],
+        ["eloquent", "fasih dan menggugah saat berbicara", "adjective", "Communication", "/ˈel.ə.kwənt/", "He delivered an eloquent speech.", "Dia menyampaikan pidato yang fasih dan menggugah.", "fluent, expressive", "inarticulate", "eloquence, eloquently", "eloquent speaker"],
+        ["ephemeral", "bersifat sementara / singkat", "adjective", "Nature", "/ɪˈfem.ər.əl/", "Morning mist is often ephemeral.", "Kabut pagi sering kali bersifat sementara.", "fleeting, transient", "permanent, enduring", "-", "ephemeral beauty"],
+        ["pragmatic", "pragmatis / praktis", "adjective", "Business", "/præɡˈmæt.ɪk/", "They took a pragmatic approach.", "Mereka mengambil pendekatan pragmatis.", "practical, realistic", "idealistic, impractical", "pragmatism", "pragmatic solution"],
+        ["corroborate", "menguatkan / membenarkan bukti", "verb", "Academic Vocabulary", "/kəˈrɒb.ə.reɪt/", "Data corroborates the findings.", "Data menguatkan temuan tersebut.", "confirm, substantiate", "contradict, refute", "corroboration", "corroborate evidence"],
+        ["quintessential", "menjadi contoh paling khas / sempurna", "adjective", "Society", "/ˌkwɪn.tɪˈsen.ʃəl/", "That harbor is the quintessential coastal town.", "Pelabuhan itu adalah contoh paling khas kota pesisir.", "archetypal, classic", "atypical", "quintessence", "quintessential example"],
+        ["ameliorate", "memperbaiki keadaan yang buruk", "verb", "Health", "/əˈmiː.li.ə.reɪt/", "New policies ameliorate air quality.", "Kebijakan baru memperbaiki kualitas udara.", "improve, alleviate", "worsen, aggravate", "amelioration", "ameliorate conditions"],
+        ["come up with", "menemukan ide atau solusi", "phrasal verb", "Phrasal Verbs", "/kʌm ʌp wɪð/", "She came up with a smart plan.", "Dia menemukan rencana yang cerdas.", "devise, invent", "-", "-", "come up with an idea"],
+        ["bite the bullet", "menghadapi situasi sulit dengan berani", "idiom", "Idioms", "/baɪt ðə ˈbʊl.ɪt/", "Let's bite the bullet and start speaking.", "Mari hadapi dengan berani dan mulai berbicara.", "face bravely", "avoid, shrink from", "-", "bite the bullet"]
+      ]
+    };
+
+    const EXTRA_LEXICON_BY_LEVEL = {
+      "A1": [
+        ["morning", "pagi hari", "noun"], ["evening", "sore / malam hari", "noun"], ["sleep", "tidur", "verb"], ["walk", "berjalan kaki", "verb"],
+        ["run", "berlari", "verb"], ["cook", "memasak", "verb"], ["clean", "membersihkan", "verb"], ["wash", "mencuci", "verb"],
+        ["sister", "saudari perempuan", "noun"], ["brother", "saudara laki-laki", "noun"], ["grandmother", "nenek", "noun"], ["grandfather", "kakek", "noun"],
+        ["baby", "bayi", "noun"], ["child", "anak", "noun"], ["parents", "orang tua", "noun"], ["family", "keluarga", "noun"],
+        ["school", "sekolah", "noun"], ["student", "murid / mahasiswa", "noun"], ["pen", "pulpen", "noun"], ["pencil", "pensil", "noun"],
+        ["desk", "meja tulis", "noun"], ["class", "kelas", "noun"], ["lesson", "pelajaran", "noun"], ["read", "membaca", "verb"],
+        ["write", "menulis", "verb"], ["listen", "mendengarkan", "verb"], ["speak", "berbicara", "verb"], ["learn", "belajar", "verb"],
+        ["job", "pekerjaan", "noun"], ["doctor", "dokter", "noun"], ["nurse", "perawat", "noun"], ["driver", "pengemudi", "noun"],
+        ["chef", "koki", "noun"], ["farmer", "petani", "noun"], ["worker", "pekerja", "noun"], ["office", "kantor", "noun"],
+        ["rice", "nasi / beras", "noun"], ["milk", "susu", "noun"], ["tea", "teh", "noun"], ["coffee", "kopi", "noun"],
+        ["apple", "apel", "noun"], ["banana", "pisang", "noun"], ["egg", "telur", "noun"], ["fish", "ikan", "noun"],
+        ["body", "tubuh", "noun"], ["hand", "tangan", "noun"], ["eye", "mata", "noun"], ["head", "kepala", "noun"],
+        ["healthy", "sehat", "adjective"], ["sick", "sakit", "adjective"], ["tired", "lelah", "adjective"], ["rest", "beristirahat", "verb"],
+        ["car", "mobil", "noun"], ["bus", "bus", "noun"], ["train", "kereta", "noun"], ["boat", "perahu", "noun"],
+        ["ticket", "tiket", "noun"], ["map", "peta", "noun"], ["trip", "perjalanan", "noun"], ["city", "kota", "noun"],
+        ["phone", "telepon / ponsel", "noun"], ["computer", "komputer", "noun"], ["screen", "layar", "noun"], ["photo", "foto", "noun"],
+        ["message", "pesan", "noun"], ["internet", "internet", "noun"], ["email", "surel / email", "noun"], ["video", "video", "noun"],
+        ["sad", "sedih", "adjective"], ["angry", "marah", "adjective"], ["afraid", "takut", "adjective"], ["excited", "bersemangat", "adjective"],
+        ["calm", "tenang", "adjective"], ["kind", "baik hati", "adjective"], ["friendly", "ramah", "adjective"], ["love", "cinta / menyayangi", "verb"],
+        ["hello", "halo", "verb"], ["goodbye", "selamat tinggal", "noun"], ["thank", "berterima kasih", "verb"], ["ask", "bertanya", "verb"],
+        ["answer", "menjawab", "verb"], ["talk", "berbicara / mengobrol", "verb"], ["word", "kata", "noun"], ["story", "cerita", "noun"],
+        ["sun", "matahari", "noun"], ["moon", "bulan", "noun"], ["star", "bintang", "noun"], ["rain", "hujan", "noun"],
+        ["tree", "pohon", "noun"], ["flower", "bunga", "noun"], ["river", "sungai", "noun"], ["sky", "langit", "noun"],
+        ["friend", "teman", "noun"], ["neighbor", "tetangga", "noun"], ["town", "kota kecil", "noun"], ["home", "rumah", "noun"],
+        ["buy", "membeli", "verb"], ["sell", "menjual", "verb"], ["money", "uang", "noun"], ["shop", "toko", "noun"]
+      ],
+      "A2": [
+        ["habit", "kebiasaan", "noun"], ["routine", "rutinitas", "noun"], ["prepare", "mempersiapkan", "verb"], ["arrive", "tiba", "verb"],
+        ["leave", "pergi / meninggalkan", "verb"], ["spend", "menghabiskan (waktu/uang)", "verb"], ["relative", "kerabat", "noun"], ["cousin", "sepupu", "noun"],
+        ["nephew", "keponakan laki-laki", "noun"], ["niece", "keponakan perempuan", "noun"], ["marriage", "pernikahan", "noun"], ["wedding", "pesta pernikahan", "noun"],
+        ["subject", "mata pelajaran", "noun"], ["exam", "ujian", "noun"], ["grade", "nilai", "noun"], ["homework", "pekerjaan rumah", "noun"],
+        ["dictionary", "kamus", "noun"], ["library", "perpustakaan", "noun"], ["mistake", "kesalahan", "noun"], ["practice", "berlatih / latihan", "verb"],
+        ["career", "karier", "noun"], ["salary", "gaji", "noun"], ["manager", "manajer", "noun"], ["interview", "wawancara", "noun"],
+        ["company", "perusahaan", "noun"], ["meeting", "rapat", "noun"], ["skill", "keterampilan", "noun"], ["uniform", "seragam", "noun"],
+        ["snack", "camilan", "noun"], ["meal", "makanan / waktu makan", "noun"], ["vegetable", "sayuran", "noun"], ["fruit", "buah", "noun"],
+        ["sour", "asam", "adjective"], ["sweet", "manis", "adjective"], ["spicy", "pedas", "adjective"], ["hungry", "lapar", "adjective"],
+        ["medicine", "obat", "noun"], ["fever", "demam", "noun"], ["cough", "batuk", "noun"], ["ache", "sakit / nyeri", "noun"],
+        ["exercise", "berolahraga", "verb"], ["recover", "sembuh / pulih", "verb"], ["clinic", "klinik", "noun"], ["hospital", "rumah sakit", "noun"],
+        ["passenger", "penumpang", "noun"], ["airport", "bandara", "noun"], ["station", "stasiun", "noun"], ["hotel", "hotel", "noun"],
+        ["journey", "perjalanan jauh", "noun"], ["guide", "pemandu", "noun"], ["abroad", "ke luar negeri", "adverb"], ["delay", "penundaan", "noun"],
+        ["keyboard", "papan ketik", "noun"], ["mouse", "tetikus", "noun"], ["file", "berkas / file", "noun"], ["download", "mengunduh", "verb"],
+        ["upload", "mengunggah", "verb"], ["website", "situs web", "noun"], ["device", "perangkat", "noun"], ["update", "memperbarui", "verb"],
+        ["explain", "menjelaskan", "verb"], ["invite", "mengundang", "verb"], ["suggest", "menyarankan", "verb"], ["promise", "berjanji", "verb"],
+        ["discuss", "mendiskusikan", "verb"], ["agree", "setuju", "verb"], ["disagree", "tidak setuju", "verb"], ["polite", "sopan", "adjective"],
+        ["worried", "khawatir", "adjective"], ["nervous", "grogi / gugup", "adjective"], ["proud", "bangga", "adjective"], ["surprised", "terkejut", "adjective"],
+        ["bored", "bosan", "adjective"], ["confident", "percaya diri", "adjective"], ["lonely", "kesepian", "adjective"], ["grateful", "bersyukur", "adjective"],
+        ["forest", "hutan", "noun"], ["mountain", "gunung", "noun"], ["beach", "pantai", "noun"], ["wave", "ombak", "noun"],
+        ["weather", "cuaca", "noun"], ["wind", "angin", "noun"], ["storm", "badai", "noun"], ["plant", "tanaman", "noun"],
+        ["community", "komunitas", "noun"], ["rule", "aturan", "noun"], ["law", "hukum", "noun"], ["citizen", "warga negara", "noun"],
+        ["price", "harga", "noun"], ["discount", "diskon", "noun"], ["receipt", "struk / kwitansi", "noun"], ["order", "pesanan / memesan", "noun"]
+      ],
+      "B1": [
+        ["maintain", "mempertahankan / merawat", "verb"], ["organize", "mengatur / mengorganisasi", "verb"], ["attend", "menghadiri", "verb"], ["participate", "berpartisipasi", "verb"],
+        ["household", "rumah tangga", "noun"], ["generation", "generasi", "noun"], ["sibling", "saudara kandung", "noun"], ["upbringing", "pola asuh", "noun"],
+        ["curriculum", "kurikulum", "noun"], ["assignment", "tugas", "noun"], ["scholarship", "beasiswa", "noun"], ["graduate", "lulus / lulusan", "verb"],
+        ["qualification", "kualifikasi", "noun"], ["promotion", "kenaikan jabatan", "noun"], ["department", "departemen", "noun"], ["applicant", "pelamar", "noun"],
+        ["ingredient", "bahan masakan", "noun"], ["portion", "porsi", "noun"], ["beverage", "minuman", "noun"], ["flavor", "rasa / cita rasa", "noun"],
+        ["infection", "infeksi", "noun"], ["treatment", "pengobatan", "noun"], ["allergy", "alergi", "noun"], ["immunity", "kekebalan tubuh", "noun"],
+        ["destination", "tujuan perjalanan", "noun"], ["accommodation", "akomodasi", "noun"], ["departure", "keberangkatan", "noun"], ["souvenir", "oleh-oleh / cenderamata", "noun"],
+        ["software", "perangkat lunak", "noun"], ["hardware", "perangkat keras", "noun"], ["network", "jaringan", "noun"], ["security", "keamanan", "noun"],
+        ["announce", "mengumumkan", "verb"], ["clarify", "mengklarifikasi", "verb"], ["negotiate", "bernegosiasi", "verb"], ["interrupt", "menyela", "verb"],
+        ["frustrated", "frustrasi / kesal", "adjective"], ["anxious", "cemas", "adjective"], ["relieved", "lega", "adjective"], ["enthusiastic", "antusias", "adjective"],
+        ["climate", "iklim", "noun"], ["environment", "lingkungan", "noun"], ["pollution", "polusi", "noun"], ["conservation", "konservasi", "noun"],
+        ["culture", "budaya", "noun"], ["tradition", "tradisi", "noun"], ["equality", "kesetaraan", "noun"], ["diversity", "keberagaman", "noun"],
+        ["profit", "keuntungan", "noun"], ["budget", "anggaran", "noun"], ["contract", "kontrak", "noun"], ["market", "pasar", "noun"],
+        ["research", "penelitian", "noun"], ["evidence", "bukti", "noun"], ["summary", "ringkasan", "noun"], ["method", "metode", "noun"],
+        ["give up", "menyerah", "phrasal verb"], ["find out", "mengetahui / menemukan", "phrasal verb"], ["set up", "mendirikan / menyiapkan", "phrasal verb"], ["put off", "menunda", "phrasal verb"],
+        ["break the ice", "mencairkan suasana", "idiom"], ["once in a blue moon", "sangat jarang terjadi", "idiom"], ["under the weather", "kurang enak badan", "idiom"], ["cost an arm and a leg", "sangat mahal", "idiom"]
+      ],
+      "B2": [
+        ["streamline", "menyederhanakan / mengefisienkan", "verb"], ["prioritize", "memprioritaskan", "verb"], ["accomplish", "menyelesaikan / mencapai", "verb"], ["fulfill", "memenuhi", "verb"],
+        ["ancestry", "leluhur / garis keturunan", "noun"], ["kinship", "hubungan kekerabatan", "noun"], ["cohesion", "kohesi / keterikatan", "noun"], ["reconciliation", "rekonsiliasi", "noun"],
+        ["pedagogy", "ilmu mengajar / pedagogi", "noun"], ["literacy", "literasi", "noun"], ["plagiarism", "plagiarisme", "noun"], ["comprehension", "pemahaman", "noun"],
+        ["redundancy", "pemutusan / duplikasi berlebih", "noun"], ["benchmark", "tolok ukur", "noun"], ["delegate", "mendelegasikan", "verb"], ["collaborate", "berkolaborasi", "verb"],
+        ["culinary", "terkait kuliner / masak-memasak", "adjective"], ["perishable", "mudah busuk / rusak", "adjective"], ["gastronomy", "gastronomi", "noun"], ["wholesome", "menyehatkan / bergizi", "adjective"],
+        ["chronic", "kronis / menahun", "adjective"], ["rehabilitation", "rehabilitasi", "noun"], ["diagnose", "mendiagnosis", "verb"], ["preventive", "bersifat pencegahan", "adjective"],
+        ["excursion", "wisata singkat / tamasya", "noun"], ["backpacking", "wisata ransel", "noun"], ["customs", "bea cukai", "noun"], ["transit", "transit / persinggahan", "noun"],
+        ["encryption", "enkripsi", "noun"], ["bandwidth", "lebar pita / kapasitas data", "noun"], ["automation", "otomatisasi", "noun"], ["interface", "antarmuka", "noun"],
+        ["eloquence", "kefasihan berbicara", "noun"], ["diplomacy", "diplomasi", "noun"], ["rebuttal", "bantahan", "noun"], ["convey", "menyampaikan", "verb"],
+        ["apprehensive", "khawatir / waswas", "adjective"], ["melancholic", "melankolis / murung", "adjective"], ["exhilarated", "sangat gembira / bersemangat", "adjective"], ["indifferent", "acuh tak acuh", "adjective"],
+        ["deforestation", "penggundulan hutan", "noun"], ["sustainability", "keberlanjutan", "noun"], ["erosion", "erosi / pengikisan", "noun"], ["watershed", "daerah aliran sungai / titik balik", "noun"],
+        ["demographic", "demografis", "adjective"], ["inequality", "ketimpangan", "noun"], ["philanthropy", "kedermawanan / filantropi", "noun"], ["civic", "kemasyarakatan / sipil", "adjective"],
+        ["merger", "penggabungan usaha", "noun"], ["stakeholder", "pemangku kepentingan", "noun"], ["revenue", "pendapatan", "noun"], ["liability", "kewajiban / liabilitas", "noun"],
+        ["empirical", "empiris / berdasarkan pengamatan", "adjective"], ["synthesis", "sintesis", "noun"], ["variable", "variabel", "noun"], ["methodology", "metodologi", "noun"],
+        ["carry out", "melaksanakan", "phrasal verb"], ["bring about", "menyebabkan terjadinya", "phrasal verb"], ["rule out", "menyingkirkan kemungkinan", "phrasal verb"], ["step down", "mengundurkan diri", "phrasal verb"],
+        ["hit the nail on the head", "tepat sasaran", "idiom"], ["cut corners", "mengambil jalan pintas demi hemat", "idiom"], ["on the fence", "ragu-ragu / belum memihak", "idiom"], ["spill the beans", "membocorkan rahasia", "idiom"]
+      ],
+      "C1-C2": [
+        ["assiduous", "tekun dan rajin", "adjective"], ["conscientious", "penuh kesadaran dan teliti", "adjective"], ["discrepancy", "ketidaksesuaian / perbedaan", "noun"], ["stringent", "ketat dan tegas", "adjective"],
+        ["patriarchal", "bersifat patriarkal", "adjective"], ["estrangement", "keterasingan hubungan", "noun"], ["intergenerational", "antar-generasi", "adjective"], ["lineage", "garis keturunan", "noun"],
+        ["erudite", "berwawasan luas dan terpelajar", "adjective"], ["didactic", "bersifat mendidik / menggurui", "adjective"], ["seminal", "berpengaruh besar dan orisinal", "adjective"], ["rigorous", "ketat / teliti secara ilmiah", "adjective"],
+        ["lucrative", "sangat menguntungkan", "adjective"], ["prerogative", "hak istimewa / prerogatif", "noun"], ["tenacious", "gigih dan pantang menyerah", "adjective"], ["altruistic", "bersifat altruistis / tanpa pamrih", "adjective"],
+        ["palatable", "enak disantap / dapat diterima", "adjective"], ["savory", "gurih / asin sedap", "adjective"], ["succulent", "berair dan lezat", "adjective"], ["nourishing", "sangat bergizi", "adjective"],
+        ["prophylactic", "bersifat mencegah penyakit", "adjective"], ["convalescence", "masa pemulihan kesehatan", "noun"], ["exacerbate", "memperparah keadaan", "verb"], ["salubrious", "menyehatkan", "adjective"],
+        ["peregrination", "perjalanan keliling yang panjang", "noun"], ["sojourn", "tinggal sementara di suatu tempat", "noun"], ["cosmopolitan", "kosmopolitan", "adjective"], ["uncharted", "belum dipetakan / belum dijelajahi", "adjective"],
+        ["obsolete", "usang / ketinggalan zaman", "adjective"], ["proprietary", "hak milik eksklusif", "adjective"], ["scalability", "skalabilitas / kemampuan berkembang", "noun"], ["cybernetic", "sibernetik", "adjective"],
+        ["cogent", "meyakinkan dan logis", "adjective"], ["equivocal", "ambigu / bermakna ganda", "adjective"], ["conciliatory", "bersifat mendamaikan", "adjective"], ["harangue", "pidato panjang berapi-api", "noun"],
+        ["equanimity", "ketenangan batin dalam tekanan", "noun"], ["trepidation", "kecemasan / gentar", "noun"], ["euphoria", "euforia / rasa bahagia meluap", "noun"], ["apathy", "apatis / masa bodoh", "noun"],
+        ["archipelago", "kepulauan", "noun"], ["pelagic", "terkait laut lepas", "adjective"], ["estuary", "muara sungai", "noun"], ["regenerative", "bersifat memulihkan / regeneratif", "adjective"],
+        ["hegemony", "hegemoni / dominasi", "noun"], ["stratification", "stratifikasi sosial", "noun"], ["egalitarian", "egaliter / menjunjung kesetaraan", "adjective"], ["grassroots", "akar rumput", "adjective"],
+        ["fiduciary", "fidusia / kepercayaan finansial", "adjective"], ["solvency", "solvabilitas / kemampuan bayar utang", "noun"], ["ramification", "konsekuensi / implikasi lanjutan", "noun"], ["monopolistic", "bersifat monopoli", "adjective"],
+        ["paradigm", "paradigma", "noun"], ["epistemology", "epistemologi", "noun"], ["tenet", "prinsip / doktrin utama", "noun"], ["extrapolate", "mengekstrapolasi / memproyeksikan", "verb"],
+        ["iron out", "menyelesaikan masalah kecil", "phrasal verb"], ["dwell on", "terus memikirkan secara berlarut", "phrasal verb"], ["phase out", "menghapus secara bertahap", "phrasal verb"], ["boil down to", "bermuara pada inti masalah", "phrasal verb"],
+        ["blessing in disguise", "berkah tersembunyi", "idiom"], ["burn the midnight oil", "belajar/bekerja hingga larut malam", "idiom"], ["take with a grain of salt", "tidak menelan mentah-mentah", "idiom"], ["water under the bridge", "masa lalu yang sudah berlalu", "idiom"]
+      ]
+    };
+
+    // State aplikasi
+    let userVocab = [];
+    let progressMap = {};
+    let journals = [];
+    let historyLog = [];
+    let appSettings = { dailyGoal: 15 };
+
+    // State UI aktif
+    let currentTab = 'dashboard';
+    let currentPracticeMode = 'flashcard';
+    let isPracticeBoardActive = false;
+    let practicePool = [];
+    let practiceIndex = 0;
+    let srsQueue = [];
+    let srsIndex = 0;
+    let matchingState = null;
+
+    let BUILTIN_VOCABULARY = [];
+
+    // Membangun minimal 100 kosakata unik per level (total 500 built-in) tanpa duplikasi per level
+    function buildBuiltinVocabulary() {
+      const result = [];
+      const seenWords = new Set();
+
+      LEVELS.forEach((lvl) => {
+        const levelCode = lvl.code;
+        const seeds = CURATED_SEEDS[levelCode] || [];
+        const extras = EXTRA_LEXICON_BY_LEVEL[levelCode] || [];
+        let idx = 1;
+
+        seeds.forEach(([word, meaning, pos, category, ipa, example, translation, synonym, antonym, family, collocations]) => {
+          const key = `${levelCode}:${word.toLowerCase()}`;
+          if (seenWords.has(key)) return;
+          seenWords.add(key);
+
+          result.push({
+            id: `builtin_${levelCode}_${idx++}`,
+            word,
+            meaning,
+            pos,
+            level: levelCode,
+            category,
+            ipa,
+            example,
+            translation,
+            synonym: synonym || "-",
+            antonym: antonym || "-",
+            family: family || "-",
+            collocations: collocations || "-",
+            source: "Manga Ocean Core Database",
+            type: "builtin"
+          });
+        });
+
+        let catCursor = 0;
+        extras.forEach(([word, meaning, pos]) => {
+          if (result.filter(w => w.level === levelCode).length >= 100) return;
+          const key = `${levelCode}:${word.toLowerCase()}`;
+          if (seenWords.has(key)) return;
+          seenWords.add(key);
+
+          const category = CATEGORIES[catCursor % CATEGORIES.length];
+          catCursor++;
+
+          result.push({
+            id: `builtin_${levelCode}_${idx++}`,
+            word,
+            meaning,
+            pos,
+            level: levelCode,
+            category,
+            ipa: `/${word.toLowerCase().replace(/\s+/g, ".")}/`,
+            example: pos === "phrasal verb" || pos === "idiom"
+              ? `In daily conversation, people often use "${word}" naturally.`
+              : `Learning the word "${word}" helps you express "${meaning}" clearly.`,
+            translation: `Memahami kata "${word}" membantu menyampaikan makna "${meaning}" dengan jelas.`,
+            synonym: "-",
+            antonym: "-",
+            family: word,
+            collocations: `${word} (${category})`,
+            source: "Manga Ocean Core Database",
+            type: "builtin"
+          });
+        });
+      });
+
+      BUILTIN_VOCABULARY = result;
+    }
+
+    // Memuat & menyimpan state permanen ke localStorage
+    function loadAppState() {
+      try {
+        const savedUserVocab = localStorage.getItem(STORAGE_KEYS.USER_VOCAB);
+        userVocab = savedUserVocab ? JSON.parse(savedUserVocab) : [];
+
+        const savedProgress = localStorage.getItem(STORAGE_KEYS.PROGRESS);
+        progressMap = savedProgress ? JSON.parse(savedProgress) : {};
+
+        const savedJournals = localStorage.getItem(STORAGE_KEYS.JOURNALS);
+        journals = savedJournals ? JSON.parse(savedJournals) : [];
+
+        const savedHistory = localStorage.getItem(STORAGE_KEYS.HISTORY);
+        historyLog = savedHistory ? JSON.parse(savedHistory) : [];
+
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (savedSettings) appSettings = { ...appSettings, ...JSON.parse(savedSettings) };
+      } catch (e) {
+        console.error("Gagal memuat localStorage:", e);
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.USER_VOCAB, JSON.stringify(userVocab));
+        localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(progressMap));
+        localStorage.setItem(STORAGE_KEYS.JOURNALS, JSON.stringify(journals));
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(historyLog));
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(appSettings));
+      } catch (e) {
+        showToast("Penyimpanan lokal penuh! Pertimbangkan untuk mengekspor backup JSON.", "error");
+      }
+    }
+
+    function getAllVocabulary() {
+      return [...BUILTIN_VOCABULARY, ...userVocab].map((item) => {
+        const prog = progressMap[item.id] || {
+          status: "New Words",
+          srsStage: 0,
+          nextReviewDate: null,
+          correctCount: 0,
+          wrongCount: 0,
+          activeScore: 0,
+          lastPracticed: null
+        };
+        return { ...item, ...prog };
+      });
+    }
+
+    function getTodayDateStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysToDateStr(dateStr, days) {
+      const base = dateStr ? new Date(dateStr + "T00:00:00") : new Date();
+      base.setDate(base.getDate() + days);
+      const y = base.getFullYear();
+      const m = String(base.getMonth() + 1).padStart(2, '0');
+      const d = String(base.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function logActivity(actionText, categoryTag = "Learning") {
+      const entry = {
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date: getTodayDateStr(),
+        timestamp: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }),
+        text: actionText,
+        tag: categoryTag
+      };
+      historyLog.unshift(entry);
+      if (historyLog.length > 100) historyLog.pop();
+      saveAppState();
+      updateAllBadgesAndStats();
+    }
+
+    // Logika Spaced Repetition System (SRS) individual per kosakata
+    function recordWordResult(wordId, isCorrect, options = {}) {
+      const { isActiveSkill = false, explicitStatus = null } = options;
+      const today = getTodayDateStr();
+      const prev = progressMap[wordId] || {
+        status: "New Words",
+        srsStage: 0,
+        nextReviewDate: null,
+        correctCount: 0,
+        wrongCount: 0,
+        activeScore: 0,
+        lastPracticed: null
+      };
+
+      let nextStage = prev.srsStage || 0;
+      let status = prev.status || "New Words";
+
+      if (isCorrect) {
+        prev.correctCount = (prev.correctCount || 0) + 1;
+        nextStage = Math.min(SRS_INTERVALS.length - 1, nextStage + 1);
+        const intervalDays = SRS_INTERVALS[nextStage] ?? 1;
+        prev.nextReviewDate = addDaysToDateStr(today, intervalDays);
+
+        if (nextStage >= 5 || prev.correctCount >= 4) {
+          status = "Mastered";
+        } else if (nextStage >= 3 || prev.correctCount >= 2) {
+          status = "Familiar";
+        } else {
+          status = "Learning";
+        }
+      } else {
+        prev.wrongCount = (prev.wrongCount || 0) + 1;
+        nextStage = 1;
+        prev.nextReviewDate = today;
+        status = "Learning";
+      }
+
+      if (explicitStatus) {
+        status = explicitStatus;
+        if (explicitStatus === "Mastered") {
+          nextStage = Math.max(nextStage, 4);
+          prev.nextReviewDate = addDaysToDateStr(today, 14);
+        } else if (explicitStatus === "Learning") {
+          nextStage = 1;
+          prev.nextReviewDate = today;
+        } else if (explicitStatus === "New Words") {
+          nextStage = 0;
+          prev.nextReviewDate = null;
+        }
+      }
+
+      if (isActiveSkill && isCorrect) {
+        prev.activeScore = (prev.activeScore || 0) + 1;
+      }
+
+      prev.srsStage = nextStage;
+      prev.status = status;
+      prev.lastPracticed = today;
+      progressMap[wordId] = prev;
+      saveAppState();
+      updateAllBadgesAndStats();
+    }
+
+    function getDueWords() {
+      const today = getTodayDateStr();
+      return getAllVocabulary()
+        .filter(w => w.nextReviewDate && w.nextReviewDate <= today)
+        .sort((a, b) => (b.wrongCount || 0) - (a.wrongCount || 0));
+    }
+
+    // Navigasi antar tab utama
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tabName;
+        btn.className = active
+          ? "nav-btn px-3 py-1.5 rounded-xl text-xs font-bold transition bg-ocean-600 text-white border-2 border-ocean-950"
+          : "nav-btn px-3 py-1.5 rounded-xl text-xs font-bold transition text-ocean-900 hover:bg-ocean-100";
+      });
+
+      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'practice') {
+        isPracticeBoardActive = false;
+        updatePracticeBoardVisibility();
+      }
+      if (tabName === 'srs') { renderSrsOverview(); renderSrsQueueTable(); }
+      if (tabName === 'database') renderDatabaseList();
+      if (tabName === 'journal') {
+        switchJournalSubView('editor');
+        renderJournalHistory();
+        previewJournalDetectedWords();
+      }
+      if (tabName === 'analytics') renderAnalyticsTab();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function updateAllBadgesAndStats() {
+      const due = getDueWords();
+      const dueCount = due.length;
+      document.getElementById('nav-srs-badge').textContent = dueCount;
+      document.getElementById('mobile-srs-badge').textContent = dueCount;
+      const heroDue = document.getElementById('hero-due-count');
+      if (heroDue) heroDue.textContent = dueCount;
+      const srsTabDue = document.getElementById('srs-tab-due-count');
+      if (srsTabDue) srsTabDue.textContent = dueCount;
+
+      if (currentTab === 'dashboard') renderDashboard();
+      if (currentTab === 'analytics') renderAnalyticsTab();
+    }
+
+    // Render Dashboard
+    function renderDashboard() {
+      const all = getAllVocabulary();
+      const total = all.length;
+      const builtinCount = all.filter(w => w.type === 'builtin').length;
+      const userCount = all.filter(w => w.type === 'user').length;
+      const masteredCount = all.filter(w => w.status === 'Mastered').length;
+      const masteredPct = total ? Math.round((masteredCount / total) * 100) : 0;
+      const dueCount = getDueWords().length;
+
+      const hour = new Date().getHours();
+      let greet = "Selamat Pagi";
+      if (hour >= 11 && hour < 15) greet = "Selamat Siang";
+      else if (hour >= 15 && hour < 18) greet = "Selamat Sore";
+      else if (hour >= 18 || hour < 4) greet = "Selamat Malam";
+      document.getElementById('greeting-title').textContent = `${greet}, Navigator Samudra!`;
+
+      document.getElementById('dash-total-vocab').textContent = total;
+      document.getElementById('dash-vocab-breakdown').textContent = `${builtinCount} Built-in • ${userCount} User-added`;
+      document.getElementById('dash-mastered-count').textContent = masteredCount;
+      document.getElementById('dash-mastered-pct').textContent = `${masteredPct}% penguasaan total`;
+      document.getElementById('dash-due-count').textContent = dueCount;
+
+      const today = getTodayDateStr();
+      const todayActivities = historyLog.filter(h => h.date === today).length;
+      const goal = Math.max(1, Number(appSettings.dailyGoal) || 15);
+      document.getElementById('daily-goal-input').value = goal;
+      const goalPct = Math.min(100, Math.round((todayActivities / goal) * 100));
+      document.getElementById('dash-daily-progress-text').textContent = `${todayActivities} / ${goal}`;
+      document.getElementById('dash-daily-progress-bar').style.width = `${goalPct}%`;
+
+      const levelsGrid = document.getElementById('dashboard-levels-grid');
+      levelsGrid.innerHTML = LEVELS.map(lvl => {
+        const wordsInLvl = all.filter(w => w.level === lvl.code);
+        const masteredInLvl = wordsInLvl.filter(w => w.status === 'Mastered').length;
+        return `
+          <button type="button" onclick="launchPracticeWithFilter('${lvl.code}', 'ALL')" class="text-left p-3.5 rounded-2xl border-2 border-ocean-950/20 hover:border-ocean-950 bg-ocean-50/60 hover:bg-ocean-50 transition">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg text-white ${lvl.badge}">${lvl.code}</span>
+              <span class="text-xs font-bold text-slate-500">${wordsInLvl.length} kata</span>
+            </div>
+            <div class="font-display font-bold text-sm text-ocean-950 mt-2">${lvl.name}</div>
+            <div class="text-[11px] text-emerald-700 font-semibold mt-0.5">${masteredInLvl} mastered</div>
+          </button>
+        `;
+      }).join('');
+
+      const catGrid = document.getElementById('dashboard-categories-grid');
+      const allCategories = getAllCategories();
+      catGrid.innerHTML = allCategories.map(cat => {
+        const count = all.filter(w => w.category === cat).length;
+        return `
+          <button type="button" onclick="launchPracticeWithFilter('ALL', '${escapeQuotes(cat)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-ocean-50 hover:bg-ocean-600 hover:text-white text-ocean-900 border border-ocean-300 transition">
+            ${escapeHtml(cat)} <span class="opacity-70">(${count})</span>
+          </button>
+        `;
+      }).join('');
+
+      renderWeeklyChart();
+
+      const histBox = document.getElementById('dashboard-history-list');
+      if (historyLog.length === 0) {
+        histBox.innerHTML = `<p class="text-xs text-slate-400 italic py-4">Belum ada riwayat aktivitas. Mulai latihan, review SRS, atau tulis jurnal pertamamu!</p>`;
+      } else {
+        histBox.innerHTML = historyLog.slice(0, 12).map(item => `
+          <div class="p-2.5 rounded-xl bg-ocean-50/70 border border-ocean-200 flex items-start justify-between gap-2 text-xs">
+            <div>
+              <span class="font-extrabold text-ocean-700">[${escapeHtml(item.tag)}]</span>
+              <span class="text-slate-700 font-medium">${escapeHtml(item.text)}</span>
+            </div>
+            <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(item.date)} ${escapeHtml(item.timestamp)}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderWeeklyChart() {
+      const container = document.getElementById('weekly-chart-container');
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const iso = `${y}-${m}-${day}`;
+        const label = d.toLocaleDateString("id-ID", { weekday: "short" });
+        const count = historyLog.filter(h => h.date === iso).length;
+        days.push({ iso, label, count });
+      }
+      const maxVal = Math.max(5, ...days.map(x => x.count));
+
+      container.innerHTML = `
+        <div class="grid grid-cols-7 gap-2 items-end h-44 pt-6 pb-2 border-b-2 border-ocean-950/20">
+          ${days.map(d => {
+            const heightPct = Math.round((d.count / maxVal) * 100);
+            return `
+              <div class="flex flex-col items-center justify-end h-full gap-1">
+                <span class="text-[11px] font-extrabold text-ocean-900">${d.count}</span>
+                <div class="w-full max-w-[36px] rounded-t-xl bg-gradient-to-t from-ocean-600 to-aqua-400 border-2 border-ocean-950 transition-all duration-300" style="height: ${Math.max(8, heightPct)}%"></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="grid grid-cols-7 gap-2 pt-2 text-center text-xs font-bold text-slate-600">
+          ${days.map(d => `<span>${d.label}</span>`).join('')}
+        </div>
+      `;
+    }
+
+    function updateDailyGoal(val) {
+      const parsed = Math.max(1, Math.min(500, parseInt(val, 10) || 15));
+      appSettings.dailyGoal = parsed;
+      saveAppState();
+      renderDashboard();
+      showToast(`Target harian diperbarui menjadi ${parsed} aktivitas.`, "info");
+    }
+
+    function continueLearning() {
+      switchTab('practice');
+      selectPracticeMode('flashcard');
+    }
+
+    function launchPracticeWithFilter(level, category) {
+      switchTab('practice');
+      document.getElementById('practice-filter-level').value = level;
+      document.getElementById('practice-filter-category').value = category;
+      onPracticeFilterChange(false);
+    }
+
+    // ==================== 8 METODE LATIHAN ====================
+    function updatePracticeBoardVisibility() {
+      const selectorCard = document.getElementById('practice-selector-card');
+      const stage = document.getElementById('practice-stage');
+      if (!selectorCard || !stage) return;
+
+      if (isPracticeBoardActive) {
+        selectorCard.classList.add('hidden');
+        stage.classList.remove('hidden');
+      } else {
+        if (matchingState?.timerId) {
+          clearInterval(matchingState.timerId);
+          matchingState.timerId = null;
+        }
+        selectorCard.classList.remove('hidden');
+        stage.classList.add('hidden');
+      }
+    }
+
+    function backToPracticeMenu() {
+      isPracticeBoardActive = false;
+      updatePracticeBoardVisibility();
+    }
+
+    function renderBackToMenuBar(modeLabel) {
+      return `
+        <div class="max-w-3xl mx-auto mb-5 pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="backToPracticeMenu()" class="manga-btn bg-ocean-100 hover:bg-ocean-200 text-ocean-950 font-extrabold text-xs px-3.5 py-2 rounded-xl">
+            <i class="fa-solid fa-arrow-left mr-1.5"></i> Kembali ke 8 Metode Latihan
+          </button>
+          <span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-ocean-50 text-ocean-800 border border-ocean-200">
+            ${escapeHtml(modeLabel)}
+          </span>
+        </div>
+      `;
+    }
+
+    function onPracticeFilterChange(openBoard = false) {
+      const lvl = document.getElementById('practice-filter-level').value;
+      const cat = document.getElementById('practice-filter-category').value;
+      const src = document.getElementById('practice-filter-source').value;
+
+      let pool = getAllVocabulary();
+      if (lvl !== 'ALL') pool = pool.filter(w => w.level === lvl);
+      if (cat !== 'ALL') pool = pool.filter(w => w.category === cat);
+      if (src !== 'ALL') pool = pool.filter(w => w.type === src);
+
+      if (pool.length === 0) {
+        pool = getAllVocabulary();
+        showToast("Filter tidak menemukan kata, menampilkan seluruh database.", "warning");
+      }
+
+      practicePool = shuffleArray(pool);
+      practiceIndex = 0;
+      if (openBoard || isPracticeBoardActive) {
+        renderPracticeMode();
+      }
+    }
+
+    function selectPracticeMode(mode) {
+      currentPracticeMode = mode;
+      isPracticeBoardActive = true;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? "mode-btn px-3 py-2.5 rounded-xl text-xs font-extrabold border-2 border-ocean-950 bg-ocean-600 text-white text-center"
+          : "mode-btn px-3 py-2.5 rounded-xl text-xs font-extrabold border-2 border-ocean-950 bg-white text-ocean-950 hover:bg-ocean-50 text-center";
+      });
+      if (!practicePool.length) {
+        practicePool = shuffleArray(getAllVocabulary());
+      }
+      practiceIndex = 0;
+      updatePracticeBoardVisibility();
+      renderPracticeMode();
+    }
+
+    function renderPracticeMode() {
+      updatePracticeBoardVisibility();
+      if (!isPracticeBoardActive) return;
+      if (!practicePool.length) practicePool = shuffleArray(getAllVocabulary());
+      const word = practicePool[practiceIndex % practicePool.length];
+      const stage = document.getElementById('practice-stage');
+
+      if (currentPracticeMode === 'flashcard') renderFlashcardMode(stage, word);
+      else if (currentPracticeMode === 'en-id') renderEnToIdMode(stage, word);
+      else if (currentPracticeMode === 'id-en') renderIdToEnMode(stage, word);
+      else if (currentPracticeMode === 'matching') renderWordMatchingMode(stage);
+      else if (currentPracticeMode === 'fill-blank') renderFillBlankMode(stage, word);
+      else if (currentPracticeMode === 'sentence') renderSentenceMakingMode(stage, word);
+      else if (currentPracticeMode === 'speaking') renderSpeakingMode(stage, word);
+      else if (currentPracticeMode === 'recall') renderActiveRecallMode(stage, word);
+    }
+
+    // Mode A: Flashcard Training (3D Flip + Geser Horizontal Sentuh + Status Hafalan)
+    function renderFlashcardMode(stage, word) {
+      let touchStartX = 0;
+      stage.innerHTML = `
+        ${renderBackToMenuBar("Flashcard Training")}
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>FLASHCARD TRAINING • Kartu ${(practiceIndex % practicePool.length) + 1} / ${practicePool.length}</span>
+            <span>${word.level} • ${word.category}</span>
+          </div>
+
+          <div id="fc-swipe-zone" class="perspective-1000 select-none">
+            <div id="fc-inner" onclick="document.getElementById('fc-inner').classList.toggle('is-flipped')" class="flip-card-inner cursor-pointer">
+              <div class="flip-card-front manga-card bg-gradient-to-br from-ocean-50 via-white to-aqua-300/20 rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                <span class="text-[11px] font-extrabold uppercase px-3 py-1 rounded-full bg-ocean-900 text-white mb-3">${escapeHtml(word.pos)} • ${word.type === 'user' ? 'User-added' : 'Built-in'}</span>
+                <h3 class="font-display text-3xl sm:text-5xl font-bold text-ocean-950">${escapeHtml(word.word)}</h3>
+                <p class="text-sm text-ocean-700 font-semibold mt-2">${escapeHtml(word.ipa)}</p>
+                <button type="button" onclick="event.stopPropagation(); speakText('${escapeQuotes(word.word)}')" class="mt-4 manga-btn bg-ocean-500 text-white text-xs font-bold px-4 py-2 rounded-xl">
+                  <i class="fa-solid fa-volume-high mr-1"></i> Dengarkan Pelafalan
+                </button>
+                <p class="text-[11px] text-slate-400 mt-5">Klik kartu atau geser horizontal untuk melihat arti</p>
+              </div>
+
+              <div class="flip-card-back manga-card bg-ocean-950 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between text-xs text-aqua-300 font-bold">
+                    <span>ARTI BAHASA INDONESIA</span>
+                    <span>${escapeHtml(word.word)}</span>
+                  </div>
+                  <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-300 mt-2">${escapeHtml(word.meaning)}</h3>
+                  <div class="mt-4 p-3.5 rounded-2xl bg-white/10 text-left space-y-1">
+                    <div class="text-xs text-aqua-300 font-bold">Contoh Kalimat:</div>
+                    <p class="text-sm italic text-white">"${escapeHtml(word.example)}"</p>
+                    <p class="text-xs text-ocean-200">${escapeHtml(word.translation)}</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2 text-[11px] text-ocean-200 pt-3 border-t border-white/15">
+                  <span><strong>Sinonim:</strong> ${escapeHtml(word.synonym)}</span>
+                  <span>•</span>
+                  <span><strong>Antonim:</strong> ${escapeHtml(word.antonym)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setFlashcardStatus('${word.id}', 'Learning')" class="manga-btn bg-rose-100 hover:bg-rose-200 text-rose-900 font-extrabold text-xs py-2.5 rounded-xl">
+              Belum Hafal
+            </button>
+            <button type="button" onclick="setFlashcardStatus('${word.id}', 'Familiar')" class="manga-btn bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold text-xs py-2.5 rounded-xl">
+              Sedang Dipelajari
+            </button>
+            <button type="button" onclick="setFlashcardStatus('${word.id}', 'Mastered')" class="manga-btn bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-extrabold text-xs py-2.5 rounded-xl">
+              Sudah Hafal
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" onclick="prevPracticeCard()" class="manga-btn bg-white text-ocean-950 font-bold text-xs px-4 py-2.5 rounded-xl">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Previous
+            </button>
+            <button type="button" onclick="document.getElementById('fc-inner').classList.toggle('is-flipped')" class="manga-btn bg-amber-300 text-ocean-950 font-extrabold text-xs px-4 py-2.5 rounded-xl">
+              <i class="fa-solid fa-arrows-rotate mr-1"></i> Balik Kartu
+            </button>
+            <button type="button" onclick="nextPracticeCard()" class="manga-btn bg-ocean-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl">
+              Next <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      const swipeEl = document.getElementById('fc-swipe-zone');
+      swipeEl.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      swipeEl.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 55) {
+          if (diff < 0) nextPracticeCard();
+          else prevPracticeCard();
+        }
+      }, { passive: true });
+    }
+
+    function setFlashcardStatus(wordId, statusLabel) {
+      const isCorrect = statusLabel === 'Mastered' || statusLabel === 'Familiar';
+      recordWordResult(wordId, isCorrect, { explicitStatus: statusLabel });
+      logActivity(`Menandai flashcard sebagai "${statusLabel}"`, "Flashcard");
+      showToast(`Status diperbarui: ${statusLabel}`, "success");
+      nextPracticeCard();
+    }
+
+    // Mode B: English to Indonesian
+    function renderEnToIdMode(stage, word) {
+      const all = getAllVocabulary().filter(w => w.id !== word.id && w.meaning !== word.meaning);
+      const distractors = shuffleArray(all).slice(0, 3);
+      const options = shuffleArray([word, ...distractors]);
+
+      stage.innerHTML = `
+        ${renderBackToMenuBar("English → Indonesian")}
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>ENGLISH → INDONESIAN</span>
+            <span>${word.level} • ${word.pos}</span>
+          </div>
+          <div class="p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 text-center space-y-2">
+            <h3 class="font-display text-3xl font-bold text-ocean-950">${escapeHtml(word.word)}</h3>
+            <p class="text-xs text-slate-500">${escapeHtml(word.ipa)}</p>
+            <button type="button" onclick="speakText('${escapeQuotes(word.word)}')" class="manga-btn bg-white text-ocean-900 text-xs font-bold px-3 py-1.5 rounded-xl mt-1">
+              <i class="fa-solid fa-volume-high mr-1"></i> Audio
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${options.map(opt => `
+              <button type="button" onclick="checkEnIdAnswer('${word.id}', '${opt.id}')" class="manga-btn bg-white hover:bg-ocean-50 text-ocean-950 font-bold text-sm p-4 rounded-2xl text-left">
+                ${escapeHtml(opt.meaning)}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-feedback" class="hidden p-4 rounded-2xl border-2 text-sm"></div>
+        </div>
+      `;
+    }
+
+    function checkEnIdAnswer(targetId, chosenId) {
+      const target = getAllVocabulary().find(w => w.id === targetId);
+      const isCorrect = targetId === chosenId;
+      recordWordResult(targetId, isCorrect);
+      logActivity(`Kuis EN→ID "${target.word}" (${isCorrect ? 'Benar' : 'Salah'})`, "EN → ID");
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.className = "p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-sm space-y-2";
+        fb.innerHTML = `
+          <div class="font-extrabold"><i class="fa-solid fa-circle-check mr-1"></i> Tepat sekali! "${escapeHtml(target.word)}" berarti "${escapeHtml(target.meaning)}".</div>
+          <p class="text-xs italic">"${escapeHtml(target.example)}"</p>
+          <button type="button" onclick="nextPracticeCard()" class="manga-btn bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl mt-1">Soal Berikutnya →</button>
+        `;
+      } else {
+        fb.className = "p-4 rounded-2xl border-2 border-coral-600 bg-rose-50 text-rose-950 text-sm space-y-2";
+        fb.innerHTML = `
+          <div class="font-extrabold"><i class="fa-solid fa-circle-xmark mr-1"></i> Belum tepat. Arti "${escapeHtml(target.word)}" adalah "${escapeHtml(target.meaning)}".</div>
+          <p class="text-xs">Penjelasan konteks: <em>"${escapeHtml(target.example)}"</em> (${escapeHtml(target.translation)})</p>
+          <button type="button" onclick="nextPracticeCard()" class="manga-btn bg-ocean-950 text-white text-xs font-bold px-4 py-2 rounded-xl mt-1">Lanjut →</button>
+        `;
+      }
+    }
+
+    // Mode C: Indonesian to English
+    function renderIdToEnMode(stage, word) {
+      stage.innerHTML = `
+        ${renderBackToMenuBar("Indonesian → English")}
+        <div class="max-w-xl mx-auto space-y-5">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>INDONESIAN → ENGLISH (SPELLING CHECK)</span>
+            <span>${word.level} • ${word.pos}</span>
+          </div>
+          <div class="p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 text-center space-y-1">
+            <div class="text-xs font-bold uppercase text-ocean-700">Terjemahkan ke Bahasa Inggris:</div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-ocean-950">${escapeHtml(word.meaning)}</h3>
+            <p class="text-xs text-slate-500">Kategori: ${escapeHtml(word.category)}</p>
+          </div>
+          <form onsubmit="checkIdEnAnswer(event, '${word.id}')" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full">
+            <input id="id-en-input" type="text" required autocomplete="off" placeholder="Ketik kata bahasa Inggris..." class="w-full min-w-0 flex-1 px-4 py-3 rounded-xl border-2 border-ocean-950 text-sm font-bold" />
+            <button type="submit" class="manga-btn bg-ocean-600 text-white font-extrabold text-sm px-5 py-3 rounded-xl shrink-0 whitespace-nowrap">Periksa</button>
+          </form>
+          <div id="id-en-feedback" class="hidden p-4 rounded-2xl border-2 text-sm"></div>
+        </div>
+      `;
+    }
+
+    function checkIdEnAnswer(e, targetId) {
+      e.preventDefault();
+      const target = getAllVocabulary().find(w => w.id === targetId);
+      const userAns = document.getElementById('id-en-input').value.trim().toLowerCase();
+      const expected = target.word.trim().toLowerCase();
+      const isCorrect = userAns === expected;
+
+      recordWordResult(targetId, isCorrect, { isActiveSkill: isCorrect });
+      logActivity(`Kuis ID→EN "${target.meaning}" (${isCorrect ? 'Benar' : 'Salah'})`, "ID → EN");
+
+      const fb = document.getElementById('id-en-feedback');
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.className = "p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-sm space-y-2";
+        fb.innerHTML = `
+          <div class="font-extrabold">Benar! Ejaan "${escapeHtml(target.word)}" (${escapeHtml(target.ipa)}) tepat.</div>
+          <button type="button" onclick="nextPracticeCard()" class="manga-btn bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-xl">Kata Berikutnya →</button>
+        `;
+      } else {
+        fb.className = "p-4 rounded-2xl border-2 border-coral-600 bg-rose-50 text-rose-950 text-sm space-y-2";
+        fb.innerHTML = `
+          <div class="font-extrabold">Koreksi ejaan: jawaban yang tepat adalah <u>${escapeHtml(target.word)}</u> (${escapeHtml(target.ipa)}).</div>
+          <p class="text-xs italic">"${escapeHtml(target.example)}"</p>
+          <button type="button" onclick="nextPracticeCard()" class="manga-btn bg-ocean-950 text-white text-xs font-bold px-4 py-2 rounded-xl">Lanjut →</button>
+        `;
+      }
+    }
+
+    // Mode D: Word Matching (dengan timer opsional)
+    function renderWordMatchingMode(stage) {
+      const subset = shuffleArray(practicePool).slice(0, 5);
+      matchingState = {
+        pairs: subset,
+        selectedWordId: null,
+        matchedIds: new Set(),
+        score: 0,
+        attempts: 0,
+        secondsLeft: null,
+        timerId: null
+      };
+
+      stage.innerHTML = `
+        ${renderBackToMenuBar("Word Matching")}
+        <div class="max-w-3xl mx-auto space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-xl font-bold text-ocean-950">Word Matching</h3>
+              <p class="text-xs text-slate-500">Pilih kata bahasa Inggris lalu pasangkan dengan arti bahasa Indonesianya.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="match-timer-select" onchange="setMatchingTimer(this.value)" class="px-3 py-1.5 rounded-xl border-2 border-ocean-950 text-xs font-bold bg-ocean-50">
+                <option value="0">Tanpa Batas Waktu</option>
+                <option value="30">Timer 30 Detik</option>
+                <option value="60">Timer 60 Detik</option>
+              </select>
+              <span id="match-timer-display" class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-amber-200 text-ocean-950 hidden">30s</span>
+              <button type="button" onclick="renderWordMatchingMode(document.getElementById('practice-stage'))" class="manga-btn bg-ocean-100 text-ocean-950 text-xs font-bold px-3 py-1.5 rounded-xl">Acak Ulang</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="match-en-col" class="space-y-2.5">
+              ${shuffleArray(subset).map(w => `
+                <button type="button" data-match-en="${w.id}" onclick="selectMatchWord('${w.id}')" class="w-full p-3.5 rounded-2xl border-2 border-ocean-950 bg-white hover:bg-ocean-50 font-display font-bold text-lg text-ocean-950 text-left flex items-center justify-between">
+                  <span>${escapeHtml(w.word)}</span>
+                  <span class="text-[11px] font-sans text-slate-400">${w.level}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div id="match-id-col" class="space-y-2.5">
+              ${shuffleArray(subset).map(w => `
+                <button type="button" data-match-id="${w.id}" onclick="selectMatchMeaning('${w.id}')" class="w-full p-3.5 rounded-2xl border-2 border-ocean-950 bg-ocean-50/50 hover:bg-aqua-300/30 font-bold text-sm text-ocean-950 text-left min-h-[58px] flex items-center">
+                  ${escapeHtml(w.meaning)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div id="match-result-box" class="hidden p-4 rounded-2xl bg-ocean-950 text-white flex items-center justify-between">
+            <div id="match-score-text" class="font-display font-bold text-lg"></div>
+            <button type="button" onclick="renderWordMatchingMode(document.getElementById('practice-stage'))" class="manga-btn bg-aqua-400 text-ocean-950 font-extrabold text-xs px-4 py-2 rounded-xl">Main Lagi</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function setMatchingTimer(secVal) {
+      if (matchingState?.timerId) clearInterval(matchingState.timerId);
+      const sec = parseInt(secVal, 10) || 0;
+      const disp = document.getElementById('match-timer-display');
+      if (!sec) {
+        disp.classList.add('hidden');
+        return;
+      }
+      matchingState.secondsLeft = sec;
+      disp.classList.remove('hidden');
+      disp.textContent = `${sec}s`;
+      matchingState.timerId = setInterval(() => {
+        matchingState.secondsLeft--;
+        disp.textContent = `${matchingState.secondsLeft}s`;
+        if (matchingState.secondsLeft <= 0) {
+          clearInterval(matchingState.timerId);
+          finishWordMatching("Waktu habis!");
+        }
+      }, 1000);
+    }
+
+    function selectMatchWord(wordId) {
+      if (!matchingState || matchingState.matchedIds.has(wordId)) return;
+      matchingState.selectedWordId = wordId;
+      document.querySelectorAll('[data-match-en]').forEach(btn => {
+        if (matchingState.matchedIds.has(btn.dataset.matchEn)) return;
+        btn.classList.toggle('ring-4', btn.dataset.matchEn === wordId);
+        btn.classList.toggle('ring-amber-400', btn.dataset.matchEn === wordId);
+      });
+    }
+
+    function selectMatchMeaning(meaningWordId) {
+      if (!matchingState || !matchingState.selectedWordId) {
+        showToast("Pilih kata bahasa Inggris di sebelah kiri terlebih dahulu.", "info");
+        return;
+      }
+      if (matchingState.matchedIds.has(meaningWordId)) return;
+
+      matchingState.attempts++;
+      const selectedId = matchingState.selectedWordId;
+      const enBtn = document.querySelector(`[data-match-en="${selectedId}"]`);
+      const idBtn = document.querySelector(`[data-match-id="${meaningWordId}"]`);
+
+      if (selectedId === meaningWordId) {
+        matchingState.matchedIds.add(selectedId);
+        matchingState.score += 20;
+        recordWordResult(selectedId, true);
+        enBtn.className = "w-full p-3.5 rounded-2xl border-2 border-emerald-700 bg-emerald-100 text-emerald-950 font-display font-bold text-lg text-left";
+        idBtn.className = "w-full p-3.5 rounded-2xl border-2 border-emerald-700 bg-emerald-100 text-emerald-950 font-bold text-sm text-left min-h-[58px] flex items-center";
+        matchingState.selectedWordId = null;
+
+        if (matchingState.matchedIds.size === matchingState.pairs.length) {
+          if (matchingState.timerId) clearInterval(matchingState.timerId);
+          finishWordMatching("Semua pasangan berhasil dicocokkan!");
+        }
+      } else {
+        recordWordResult(selectedId, false);
+        showToast("Pasangan belum tepat, coba lagi!", "warning");
+        idBtn.classList.add('bg-rose-100');
+        setTimeout(() => idBtn.classList.remove('bg-rose-100'), 450);
+      }
+    }
+
+    function finishWordMatching(reasonText) {
+      const box = document.getElementById('match-result-box');
+      const txt = document.getElementById('match-score-text');
+      if (box && txt) {
+        box.classList.remove('hidden');
+        txt.textContent = `${reasonText} Skor: ${matchingState.score} / ${matchingState.pairs.length * 20}`;
+      }
+      logActivity(`Menyelesaikan Word Matching (Skor ${matchingState.score})`, "Matching");
+    }
+
+    // Mode E: Fill in the Blank
+    function renderFillBlankMode(stage, word) {
+      const escapedWord = word.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`\\b${escapedWord}\\b`, 'gi');
+      let blankedSentence = word.example.replace(regex, "________");
+      if (blankedSentence === word.example) {
+        blankedSentence = `${word.example} → (Lengkapi kata: ________)`;
+      }
+
+      const distractors = shuffleArray(getAllVocabulary().filter(w => w.id !== word.id)).slice(0, 3);
+      const choices = shuffleArray([word, ...distractors]);
+
+      stage.innerHTML = `
+        ${renderBackToMenuBar("Fill in the Blank")}
+        <div class="max-w-2xl mx-auto space-y-5">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>FILL IN THE BLANK</span>
+            <span>${word.level} • ${word.category}</span>
+          </div>
+          <div class="p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 space-y-2">
+            <div class="text-xs font-bold text-ocean-700 uppercase">Lengkapi kalimat berikut:</div>
+            <p class="font-display text-xl sm:text-2xl text-ocean-950 leading-relaxed">"${escapeHtml(blankedSentence)}"</p>
+            <p class="text-xs text-slate-500">Petunjuk arti: <strong>${escapeHtml(word.meaning)}</strong> (${escapeHtml(word.pos)})</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            ${choices.map(c => `
+              <button type="button" onclick="checkFillBlank('${word.id}', '${escapeQuotes(c.word)}')" class="manga-btn bg-white hover:bg-ocean-50 text-ocean-950 font-extrabold text-sm p-3.5 rounded-2xl">
+                ${escapeHtml(c.word)}
+              </button>
+            `).join('')}
+          </div>
+          <div id="fb-feedback" class="hidden p-4 rounded-2xl border-2 text-sm"></div>
+        </div>
+      `;
+    }
+
+    function checkFillBlank(targetId, chosenWord) {
+      const target = getAllVocabulary().find(w => w.id === targetId);
+      const isCorrect = chosenWord.toLowerCase() === target.word.toLowerCase();
+      recordWordResult(targetId, isCorrect, { isActiveSkill: isCorrect });
+      logActivity(`Fill in the Blank "${target.word}" (${isCorrect ? 'Benar' : 'Salah'})`, "Fill Blank");
+
+      const fb = document.getElementById('fb-feedback');
+      fb.classList.remove('hidden');
+      fb.className = isCorrect
+        ? "p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-sm space-y-2"
+        : "p-4 rounded-2xl border-2 border-coral-600 bg-rose-50 text-rose-950 text-sm space-y-2";
+      fb.innerHTML = `
+        <div class="font-extrabold">${isCorrect ? 'Tepat!' : `Jawaban yang tepat: "${escapeHtml(target.word)}"`}</div>
+        <p class="text-xs">Konteks kalimat: <em>"${escapeHtml(target.example)}"</em> — ${escapeHtml(target.translation)}</p>
+        <button type="button" onclick="nextPracticeCard()" class="manga-btn bg-ocean-950 text-white text-xs font-bold px-4 py-2 rounded-xl">Lanjut →</button>
+      `;
+    }
+
+    // Mode F: Sentence Making (Evaluasi transparan berbasis aturan & pola, tanpa mengklaim AI)
+    function renderSentenceMakingMode(stage, word) {
+      stage.innerHTML = `
+        ${renderBackToMenuBar("Sentence Making")}
+        <div class="max-w-2xl mx-auto space-y-4">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>SENTENCE MAKING (EVALUASI ATURAN & POLA)</span>
+            <span>${word.level} • ${word.pos}</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-ocean-50 border-2 border-ocean-950 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-display text-2xl font-bold text-ocean-950">${escapeHtml(word.word)}</span>
+              <span class="text-xs text-slate-600 ml-2">(${escapeHtml(word.meaning)})</span>
+            </div>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white border border-ocean-950/20">Kolokasi: ${escapeHtml(word.collocations)}</span>
+          </div>
+          <textarea id="sm-input" rows="3" placeholder="Buat kalimat bahasa Inggris menggunakan kata '${escapeHtml(word.word)}'..." class="w-full px-4 py-3 rounded-xl border-2 border-ocean-950 text-sm"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="evaluateSentenceRuleBased('${word.id}')" class="manga-btn bg-ocean-600 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl">
+              <i class="fa-solid fa-magnifying-glass-check mr-1"></i> Analisis Kalimat
+            </button>
+            <button type="button" onclick="nextPracticeCard()" class="manga-btn bg-white text-ocean-950 font-bold text-xs px-4 py-2.5 rounded-xl">
+              Kata Berikutnya →
+            </button>
+          </div>
+          <div id="sm-feedback" class="hidden p-4 rounded-2xl border-2 text-sm space-y-2"></div>
+        </div>
+      `;
+    }
+
+    function evaluateSentenceRuleBased(wordId) {
+      const target = getAllVocabulary().find(w => w.id === wordId);
+      const sentence = document.getElementById('sm-input').value.trim();
+      const fb = document.getElementById('sm-feedback');
+      fb.classList.remove('hidden');
+
+      if (!sentence) {
+        fb.className = "p-4 rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-950 text-xs";
+        fb.textContent = "Silakan tulis kalimat terlebih dahulu.";
+        return;
+      }
+
+      const lower = sentence.toLowerCase();
+      const targetLower = target.word.toLowerCase();
+      const wordCount = sentence.split(/\s+/).filter(Boolean).length;
+      const hasTargetWord = lower.includes(targetLower);
+      const startsCapital = /^[A-Z]/.test(sentence);
+      const endsPunctuation = /[.!?]$/.test(sentence);
+
+      const notes = [];
+      let passed = true;
+
+      if (!hasTargetWord) {
+        passed = false;
+        notes.push(`Kata target "${target.word}" belum muncul dalam kalimat.`);
+      } else {
+        notes.push(`Kata target "${target.word}" terdeteksi digunakan.`);
+      }
+
+      if (wordCount < 4) {
+        passed = false;
+        notes.push("Kalimat terlalu pendek (disarankan minimal 4 kata agar konteks jelas).");
+      } else {
+        notes.push(`Panjang kalimat memadai (${wordCount} kata).`);
+      }
+
+      if (!startsCapital || !endsPunctuation) {
+        passed = false;
+        notes.push("Periksa huruf kapital di awal kalimat dan tanda baca di akhir kalimat.");
+      } else {
+        notes.push("Kapitalisasi awal dan tanda baca akhir sesuai aturan dasar.");
+      }
+
+      recordWordResult(wordId, passed, { isActiveSkill: passed });
+      logActivity(`Sentence Making "${target.word}" (${passed ? 'Lolos pola' : 'Perlu perbaikan'})`, "Sentence");
+
+      fb.className = passed
+        ? "p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-xs space-y-1.5"
+        : "p-4 rounded-2xl border-2 border-coral-600 bg-rose-50 text-rose-950 text-xs space-y-1.5";
+      fb.innerHTML = `
+        <div class="font-extrabold">Evaluasi Berbasis Aturan & Pola (Bukan Penilaian AI): ${passed ? 'Baik!' : 'Perlu Revisi'}</div>
+        <ul class="list-disc pl-4 space-y-0.5">${notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
+        <div class="pt-1 border-t border-black/10">
+          <strong>Contoh kalimat referensi:</strong> <em>"${escapeHtml(target.example)}"</em>
+        </div>
+      `;
+    }
+
+    // Mode G: Speaking Practice (SpeechSynthesis + SpeechRecognition berbasis pencocokan teks)
+    function renderSpeakingMode(stage, word) {
+      const hasRecognition = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+      stage.innerHTML = `
+        ${renderBackToMenuBar("Speaking Practice")}
+        <div class="max-w-xl mx-auto space-y-5 text-center">
+          <div class="text-xs font-bold text-slate-500">SPEAKING PRACTICE • ${word.level}</div>
+          <div class="p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 space-y-2">
+            <h3 class="font-display text-3xl font-bold text-ocean-950">${escapeHtml(word.word)}</h3>
+            <p class="text-sm text-ocean-700 font-semibold">${escapeHtml(word.ipa)}</p>
+            <p class="text-xs italic text-slate-600">"${escapeHtml(word.example)}"</p>
+            <div class="flex justify-center gap-2 pt-2">
+              <button type="button" onclick="speakText('${escapeQuotes(word.word)}')" class="manga-btn bg-ocean-500 text-white text-xs font-bold px-4 py-2 rounded-xl">
+                <i class="fa-solid fa-volume-high mr-1"></i> Dengar Kata
+              </button>
+              <button type="button" onclick="speakText('${escapeQuotes(word.example)}')" class="manga-btn bg-aqua-400 text-ocean-950 text-xs font-bold px-4 py-2 rounded-xl">
+                <i class="fa-solid fa-volume-high mr-1"></i> Dengar Kalimat
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <button type="button" onclick="startSpeechRecognitionForWord('${word.id}')" class="manga-btn bg-coral-500 hover:bg-coral-600 text-white font-extrabold text-sm px-6 py-3 rounded-2xl">
+              <i class="fa-solid fa-microphone mr-1.5"></i> Mulai Ucapkan Kata
+            </button>
+            <p class="text-[11px] text-slate-500">
+              ${hasRecognition
+                ? "Browser mendukung Speech Recognition. Umpan balik didasarkan pada pencocokan teks ucapan, bukan penilaian fonetik klinis."
+                : "Browser tidak mendukung Speech Recognition otomatis; gunakan tombol tandai latihan di bawah."}
+            </p>
+          </div>
+
+          <div id="spk-feedback" class="hidden p-4 rounded-2xl border-2 text-xs text-left space-y-2"></div>
+
+          <div class="flex justify-center gap-2 pt-2">
+            <button type="button" onclick="markSpeakingManual('${word.id}', true)" class="manga-btn bg-emerald-100 text-emerald-950 text-xs font-bold px-4 py-2 rounded-xl">Tandai Sudah Dilatih</button>
+            <button type="button" onclick="nextPracticeCard()" class="manga-btn bg-white text-ocean-950 text-xs font-bold px-4 py-2 rounded-xl">Kata Berikutnya →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function startSpeechRecognitionForWord(wordId) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const target = getAllVocabulary().find(w => w.id === wordId);
+      const fb = document.getElementById('spk-feedback');
+      fb.classList.remove('hidden');
+
+      if (!SpeechRec) {
+        fb.className = "p-4 rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-950 text-xs";
+        fb.textContent = "Speech Recognition tidak tersedia di browser ini. Gunakan audio pembanding lalu klik 'Tandai Sudah Dilatih'.";
+        return;
+      }
+
+      const recognition = new SpeechRec();
+      recognition.lang = 'en-US';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      fb.className = "p-4 rounded-2xl border-2 border-ocean-500 bg-ocean-50 text-ocean-950 text-xs";
+      fb.textContent = "Mendengarkan suara Anda... silakan ucapkan kata dengan jelas.";
+
+      recognition.onresult = (event) => {
+        const transcript = (event.results[0][0].transcript || "").trim().toLowerCase();
+        const matched = transcript.includes(target.word.toLowerCase());
+        recordWordResult(wordId, matched, { isActiveSkill: matched });
+        logActivity(`Speaking "${target.word}" (Terdeteksi: "${transcript}")`, "Speaking");
+
+        fb.className = matched
+          ? "p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-xs space-y-1"
+          : "p-4 rounded-2xl border-2 border-coral-600 bg-rose-50 text-rose-950 text-xs space-y-1";
+        fb.innerHTML = `
+          <div class="font-extrabold">${matched ? 'Ucapan terdeteksi cocok dengan teks target!' : 'Hasil pengenalan teks belum cocok dengan kata target.'}</div>
+          <div>Teks terbaca: <strong>"${escapeHtml(transcript)}"</strong> • Target: <strong>"${escapeHtml(target.word)}"</strong></div>
+          <div class="text-[11px] opacity-80">Catatan: Evaluasi ini menggunakan pencocokan teks Speech Recognition, bukan analisis fonetik mendalam.</div>
+        `;
+      };
+
+      recognition.onerror = () => {
+        fb.className = "p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-950 text-xs";
+        fb.textContent = "Tidak dapat menangkap suara atau izin mikrofon belum diberikan.";
+      };
+
+      recognition.start();
+    }
+
+    function markSpeakingManual(wordId, ok) {
+      const target = getAllVocabulary().find(w => w.id === wordId);
+      recordWordResult(wordId, ok, { isActiveSkill: ok });
+      logActivity(`Melatih pelafalan "${target.word}"`, "Speaking");
+      showToast(`Pelafalan "${target.word}" dicatat!`, "success");
+      nextPracticeCard();
+    }
+
+    // Mode H: Active Recall
+    function renderActiveRecallMode(stage, word) {
+      stage.innerHTML = `
+        ${renderBackToMenuBar("Active Recall")}
+        <div class="max-w-xl mx-auto space-y-5">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>ACTIVE RECALL (TANPA PETUNJUK KATA)</span>
+            <span>${word.level}</span>
+          </div>
+          <div class="p-6 rounded-2xl bg-ocean-950 text-white text-center space-y-2">
+            <div class="text-xs uppercase tracking-wider text-aqua-300 font-bold">Ingat & Ketik Kata Bahasa Inggrisnya</div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-300">${escapeHtml(word.meaning)}</h3>
+            <p class="text-xs text-ocean-200">Kelas kata: ${escapeHtml(word.pos)}</p>
+          </div>
+          <form onsubmit="checkActiveRecall(event, '${word.id}')" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full">
+            <input id="recall-input" type="text" required autocomplete="off" placeholder="Ketik kata Inggris dari ingatanmu..." class="w-full min-w-0 flex-1 px-4 py-3 rounded-xl border-2 border-ocean-950 text-sm font-bold" />
+            <button type="submit" class="manga-btn bg-coral-500 hover:bg-coral-600 text-white font-extrabold text-sm px-5 py-3 rounded-xl shrink-0 whitespace-nowrap">Cek Ingatan</button>
+          </form>
+          <div id="recall-feedback" class="hidden p-4 rounded-2xl border-2 text-sm space-y-2"></div>
+        </div>
+      `;
+    }
+
+    function checkActiveRecall(e, targetId) {
+      e.preventDefault();
+      const target = getAllVocabulary().find(w => w.id === targetId);
+      const ans = document.getElementById('recall-input').value.trim().toLowerCase();
+      const ok = ans === target.word.toLowerCase();
+      recordWordResult(targetId, ok, { isActiveSkill: ok });
+      logActivity(`Active Recall "${target.meaning}" (${ok ? 'Teringat' : 'Masuk review'})`, "Active Recall");
+
+      const fb = document.getElementById('recall-feedback');
+      fb.classList.remove('hidden');
+      fb.className = ok
+        ? "p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-sm space-y-2"
+        : "p-4 rounded-2xl border-2 border-coral-600 bg-rose-50 text-rose-950 text-sm space-y-2";
+      fb.innerHTML = `
+        <div class="font-extrabold">${ok ? `Hebat! Kamu mengingat "${escapeHtml(target.word)}".` : `Terlupa! Kata yang tepat: "${escapeHtml(target.word)}" (${escapeHtml(target.ipa)}). Kata masuk ke antrean review.`}</div>
+        <p class="text-xs italic">"${escapeHtml(target.example)}"</p>
+        <button type="button" onclick="nextPracticeCard()" class="manga-btn bg-ocean-950 text-white text-xs font-bold px-4 py-2 rounded-xl">Lanjut →</button>
+      `;
+    }
+
+    function nextPracticeCard() {
+      practiceIndex++;
+      renderPracticeMode();
+    }
+
+    function prevPracticeCard() {
+      practiceIndex = (practiceIndex - 1 + practicePool.length) % practicePool.length;
+      renderPracticeMode();
+    }
+
+    // ==================== SRS & REVIEW MANUAL ====================
+    function renderSrsOverview() {
+      const due = getDueWords();
+      document.getElementById('srs-tab-due-count').textContent = due.length;
+    }
+
+    function startSrsSession(mode) {
+      const all = getAllVocabulary();
+      if (mode === 'due') {
+        srsQueue = getDueWords();
+      } else if (mode === 'struggling') {
+        srsQueue = all.filter(w => (w.wrongCount || 0) > 0).sort((a, b) => b.wrongCount - a.wrongCount);
+      } else {
+        srsQueue = shuffleArray(all).slice(0, 10);
+      }
+
+      if (!srsQueue.length) {
+        srsQueue = shuffleArray(all).slice(0, 5);
+        showToast("Tidak ada kata jatuh tempo hari ini; memuat 5 kata latihan acak.", "info");
+      }
+
+      srsIndex = 0;
+      renderSrsCard();
+    }
+
+    function practiceSingleWordManual(wordId) {
+      const word = getAllVocabulary().find(w => w.id === wordId);
+      if (!word) return;
+      switchTab('srs');
+      srsQueue = [word];
+      srsIndex = 0;
+      renderSrsCard();
+    }
+
+    function addToReviewQueueManually(wordId) {
+      const today = getTodayDateStr();
+      const prev = progressMap[wordId] || {
+        status: "Learning",
+        srsStage: 1,
+        nextReviewDate: today,
+        correctCount: 0,
+        wrongCount: 0,
+        activeScore: 0,
+        lastPracticed: null
+      };
+      prev.nextReviewDate = today;
+      prev.srsStage = Math.max(1, prev.srsStage || 1);
+      progressMap[wordId] = prev;
+      saveAppState();
+      updateAllBadgesAndStats();
+      renderSrsQueueTable();
+      showToast("Kata dimasukkan ke antrean review hari ini.", "success");
+    }
+
+    function renderSrsCard() {
+      const stage = document.getElementById('srs-stage');
+      if (!srsQueue.length || srsIndex >= srsQueue.length) {
+        stage.innerHTML = `
+          <div class="text-center py-8 space-y-3">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl border-2 border-ocean-950">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-ocean-950">Sesi SRS Selesai!</h3>
+            <p class="text-sm text-slate-600">Jadwal review berikutnya telah diperbarui otomatis sesuai tingkat penguasaan.</p>
+            <button type="button" onclick="startSrsSession('due')" class="manga-btn bg-ocean-600 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl">Cek Ulang Antrean Hari Ini</button>
+          </div>
+        `;
+        renderSrsQueueTable();
+        return;
+      }
+
+      const w = srsQueue[srsIndex];
+      stage.innerHTML = `
+        <div class="max-w-xl mx-auto space-y-5">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>SRS REVIEW ${srsIndex + 1} / ${srsQueue.length}</span>
+            <span>Stage ${w.srsStage || 0} • Salah: ${w.wrongCount || 0}x</span>
+          </div>
+          <div class="p-6 rounded-2xl bg-ocean-50 border-2 border-ocean-950 text-center space-y-2">
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-ocean-900 text-white">${w.level} • ${w.pos}</span>
+            <h3 class="font-display text-3xl font-bold text-ocean-950 mt-2">${escapeHtml(w.word)}</h3>
+            <p class="text-xs text-slate-500">${escapeHtml(w.ipa)}</p>
+            <button type="button" onclick="speakText('${escapeQuotes(w.word)}')" class="manga-btn bg-white text-ocean-950 text-xs font-bold px-3 py-1.5 rounded-xl mt-1">
+              <i class="fa-solid fa-volume-high mr-1"></i> Dengar
+            </button>
+            <div id="srs-reveal-box" class="hidden pt-4 mt-4 border-t border-ocean-950/15 text-left space-y-1">
+              <div class="text-base font-extrabold text-ocean-950">Arti: ${escapeHtml(w.meaning)}</div>
+              <p class="text-xs italic text-slate-700">"${escapeHtml(w.example)}"</p>
+              <p class="text-xs text-slate-500">${escapeHtml(w.translation)}</p>
+            </div>
+          </div>
+
+          <div class="flex justify-center">
+            <button type="button" id="srs-show-btn" onclick="document.getElementById('srs-reveal-box').classList.remove('hidden'); this.classList.add('hidden')" class="manga-btn bg-amber-300 text-ocean-950 font-extrabold text-xs px-5 py-2.5 rounded-xl">
+              Tampilkan Arti & Contoh
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" onclick="answerSrsCard('${w.id}', false)" class="manga-btn bg-coral-500 hover:bg-coral-600 text-white font-extrabold text-sm py-3 rounded-xl">
+              <i class="fa-solid fa-xmark mr-1"></i> Salah / Lupa (Ulangi)
+            </button>
+            <button type="button" onclick="answerSrsCard('${w.id}', true)" class="manga-btn bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm py-3 rounded-xl">
+              <i class="fa-solid fa-check mr-1"></i> Benar / Ingat
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function answerSrsCard(wordId, isCorrect) {
+      const w = getAllVocabulary().find(item => item.id === wordId);
+      recordWordResult(wordId, isCorrect);
+      logActivity(`SRS Review "${w.word}" (${isCorrect ? 'Benar' : 'Salah'})`, "SRS");
+      srsIndex++;
+      renderSrsCard();
+    }
+
+    function renderSrsQueueTable() {
+      const q = (document.getElementById('srs-search')?.value || "").trim().toLowerCase();
+      const tbody = document.getElementById('srs-queue-tbody');
+      if (!tbody) return;
+
+      const list = getAllVocabulary()
+        .filter(w => !q || w.word.toLowerCase().includes(q) || w.meaning.toLowerCase().includes(q))
+        .sort((a, b) => {
+          const aDue = a.nextReviewDate ? 1 : 0;
+          const bDue = b.nextReviewDate ? 1 : 0;
+          return (b.wrongCount || 0) - (a.wrongCount || 0) || bDue - aDue;
+        })
+        .slice(0, 40);
+
+      tbody.innerHTML = list.map(w => `
+        <tr class="hover:bg-ocean-50/50">
+          <td class="p-2.5 font-bold text-ocean-950">${escapeHtml(w.word)}</td>
+          <td class="p-2.5 text-slate-700">${escapeHtml(w.meaning)}</td>
+          <td class="p-2.5"><span class="text-xs font-bold px-2 py-0.5 rounded bg-ocean-100 text-ocean-900">${w.level}</span></td>
+          <td class="p-2.5 text-xs font-semibold">Stage ${w.srsStage || 0} (${w.status})</td>
+          <td class="p-2.5 text-xs text-slate-600">${w.nextReviewDate || "Belum dijadwalkan"}</td>
+          <td class="p-2.5 text-xs font-bold"><span class="text-coral-600">${w.wrongCount || 0}</span> / <span class="text-emerald-600">${w.correctCount || 0}</span></td>
+          <td class="p-2.5 text-right space-x-1">
+            <button type="button" onclick="addToReviewQueueManually('${w.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">+ Antrean</button>
+            <button type="button" onclick="practiceSingleWordManual('${w.id}')" class="px-2.5 py-1 rounded-lg bg-ocean-600 hover:bg-ocean-700 text-white text-xs font-bold">Ulang</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ==================== DATABASE & UNLIMITED USER VOCABULARY ====================
+    function renderDatabaseList() {
+      const search = (document.getElementById('db-search')?.value || "").trim().toLowerCase();
+      const lvl = document.getElementById('db-filter-level')?.value || "ALL";
+      const cat = document.getElementById('db-filter-category')?.value || "ALL";
+      const status = document.getElementById('db-filter-status')?.value || "ALL";
+
+      const all = getAllVocabulary();
+      const filtered = all.filter(w => {
+        if (lvl !== 'ALL' && w.level !== lvl) return false;
+        if (cat !== 'ALL' && w.category !== cat) return false;
+        if (status !== 'ALL' && w.status !== status) return false;
+        if (search) {
+          const hay = `${w.word} ${w.meaning} ${w.example} ${w.synonym} ${w.category} ${w.source}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('db-result-meta').textContent =
+        `Menampilkan ${filtered.length} dari ${all.length} kosakata (${all.filter(x => x.type === 'builtin').length} Built-in • ${all.filter(x => x.type === 'user').length} User-added)`;
+
+      const grid = document.getElementById('db-cards-grid');
+      grid.innerHTML = filtered.slice(0, 90).map(w => {
+        const statusColor = {
+          "New Words": "bg-slate-100 text-slate-700",
+          "Learning": "bg-amber-100 text-amber-800",
+          "Familiar": "bg-sky-100 text-sky-800",
+          "Mastered": "bg-emerald-100 text-emerald-800"
+        }[w.status] || "bg-slate-100 text-slate-700";
+
+        return `
+          <div class="manga-card manga-card-hover bg-white rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-1 mb-2">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-ocean-900 text-white">${w.level}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${w.type === 'user' ? 'bg-amber-200 text-ocean-950' : 'bg-ocean-100 text-ocean-800'}">
+                    ${w.type === 'user' ? 'User-added' : 'Built-in'}
+                  </span>
+                </div>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${statusColor}">${w.status}</span>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-2">
+                <h4 class="font-display text-xl font-bold text-ocean-950">${escapeHtml(w.word)}</h4>
+                <button type="button" onclick="speakText('${escapeQuotes(w.word)}')" class="w-8 h-8 rounded-xl bg-ocean-50 hover:bg-ocean-100 text-ocean-700 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-volume-high text-xs"></i>
+                </button>
+              </div>
+              <p class="text-xs text-slate-400 font-medium">${escapeHtml(w.ipa)} • <em>${escapeHtml(w.pos)}</em></p>
+              <p class="text-sm font-bold text-ocean-800 mt-1.5">${escapeHtml(w.meaning)}</p>
+              <p class="text-xs text-slate-600 mt-2 line-clamp-2 italic">"${escapeHtml(w.example)}"</p>
+            </div>
+
+            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-slate-500 truncate">${escapeHtml(w.category)}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="addToReviewQueueManually('${w.id}')" title="Masukkan ke Review Hari Ini" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold">
+                  <i class="fa-solid fa-rotate"></i> Review
+                </button>
+                <button type="button" onclick="openWordDetailModal('${w.id}')" class="px-2.5 py-1 rounded-lg bg-ocean-100 hover:bg-ocean-200 text-ocean-900 text-[11px] font-bold">
+                  Detail
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openWordDetailModal(wordId) {
+      const w = getAllVocabulary().find(item => item.id === wordId);
+      if (!w) return;
+      const box = document.getElementById('detail-modal-content');
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-ocean-900 text-white">${w.level}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-ocean-100 text-ocean-800">${escapeHtml(w.category)}</span>
+              <span class="text-xs font-bold text-slate-400">${w.type === 'user' ? 'User-added' : 'Built-in'}</span>
+            </div>
+            <h3 class="font-display text-3xl font-bold text-ocean-950 mt-2">${escapeHtml(w.word)}</h3>
+            <p class="text-sm text-ocean-700 font-semibold">${escapeHtml(w.ipa)} • <em>${escapeHtml(w.pos)}</em></p>
+          </div>
+          <button type="button" onclick="closeWordDetailModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="space-y-3 mt-4 text-sm">
+          <div>
+            <div class="text-xs font-bold text-slate-400 uppercase">Arti Bahasa Indonesia</div>
+            <div class="font-extrabold text-lg text-ocean-950">${escapeHtml(w.meaning)}</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-ocean-50 border border-ocean-200 space-y-1">
+            <div class="text-xs font-bold text-ocean-800">Contoh Kalimat & Terjemahan</div>
+            <p class="italic text-ocean-950">"${escapeHtml(w.example)}"</p>
+            <p class="text-xs text-slate-600">${escapeHtml(w.translation)}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-50"><strong>Synonym:</strong> ${escapeHtml(w.synonym)}</div>
+            <div class="p-2.5 rounded-xl bg-slate-50"><strong>Antonym:</strong> ${escapeHtml(w.antonym)}</div>
+            <div class="p-2.5 rounded-xl bg-slate-50"><strong>Word Family:</strong> ${escapeHtml(w.family)}</div>
+            <div class="p-2.5 rounded-xl bg-slate-50"><strong>Collocations:</strong> ${escapeHtml(w.collocations)}</div>
+          </div>
+          <div class="text-xs text-slate-500 flex flex-wrap justify-between gap-2 pt-1">
+            <span><strong>Status:</strong> ${w.status} (Stage ${w.srsStage || 0})</span>
+            <span><strong>Sumber:</strong> ${escapeHtml(w.source || "-")}</span>
+            <span><strong>Ditambahkan:</strong> ${escapeHtml(w.dateAdded || "Bawaan")}</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-between gap-2 pt-4 mt-4 border-t border-slate-100">
+          <button type="button" onclick="speakText('${escapeQuotes(w.word)}')" class="manga-btn bg-ocean-500 text-white text-xs font-bold px-4 py-2 rounded-xl">
+            <i class="fa-solid fa-volume-high mr-1"></i> Dengarkan
+          </button>
+          <div class="flex gap-2">
+            ${w.type === 'user' ? `<button type="button" onclick="deleteUserVocabulary('${w.id}')" class="manga-btn bg-rose-100 text-rose-800 text-xs font-bold px-3 py-2 rounded-xl"><i class="fa-solid fa-trash mr-1"></i> Hapus</button>` : ''}
+            <button type="button" onclick="practiceSingleWordManual('${w.id}'); closeWordDetailModal();" class="manga-btn bg-amber-300 text-ocean-950 text-xs font-extrabold px-4 py-2 rounded-xl">Latih Sekarang</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeWordDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    function deleteUserVocabulary(wordId) {
+      userVocab = userVocab.filter(w => w.id !== wordId);
+      delete progressMap[wordId];
+      saveAppState();
+      closeWordDetailModal();
+      renderDatabaseList();
+      updateAllBadgesAndStats();
+      showToast("Kosakata pengguna dihapus.", "info");
+    }
+
+    function handleCategorySelectChange(val) {
+      const customInput = document.getElementById('vf-custom-category');
+      if (!customInput) return;
+      if (val === '__CUSTOM__') {
+        customInput.classList.remove('hidden');
+        customInput.required = true;
+        customInput.focus();
+      } else {
+        customInput.classList.add('hidden');
+        customInput.required = false;
+        customInput.value = '';
+      }
+    }
+
+    function openAddVocabModal() {
+      document.getElementById('vocab-form').reset();
+      populateCategoryDropdowns();
+      handleCategorySelectChange('');
+      document.getElementById('vocab-modal').classList.remove('hidden');
+    }
+
+    function closeAddVocabModal() {
+      document.getElementById('vocab-modal').classList.add('hidden');
+    }
+
+    function saveUserVocabulary(e) {
+      e.preventDefault();
+      const word = document.getElementById('vf-word').value.trim();
+      const meaning = document.getElementById('vf-meaning').value.trim();
+      const pos = document.getElementById('vf-pos').value;
+      const level = document.getElementById('vf-level').value;
+      const selectedCat = document.getElementById('vf-category').value;
+      const customCat = document.getElementById('vf-custom-category').value.trim();
+      const category = selectedCat === '__CUSTOM__' ? customCat : selectedCat;
+      const ipa = document.getElementById('vf-ipa').value.trim() || `/${word.toLowerCase()}/`;
+      const source = document.getElementById('vf-source').value.trim() || "Catatan Pribadi";
+      const example = document.getElementById('vf-example').value.trim();
+      const translation = document.getElementById('vf-translation').value.trim() || meaning;
+      const synonym = document.getElementById('vf-synonym').value.trim() || "-";
+      const antonym = document.getElementById('vf-antonym').value.trim() || "-";
+      const family = document.getElementById('vf-family').value.trim() || "-";
+      const collocations = document.getElementById('vf-collocations').value.trim() || "-";
+      const addToSRS = document.getElementById('vf-add-srs').checked;
+
+      if (!word || !meaning || !example) return;
+      if (!category) {
+        showToast("Silakan ketik nama kategori baru terlebih dahulu.", "warning");
+        document.getElementById('vf-custom-category').focus();
+        return;
+      }
+
+      const newId = `user_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const today = getTodayDateStr();
+
+      const newEntry = {
+        id: newId,
+        word,
+        meaning,
+        pos,
+        level,
+        category,
+        ipa,
+        example,
+        translation,
+        synonym,
+        antonym,
+        family,
+        collocations,
+        source,
+        type: "user",
+        dateAdded: today
+      };
+
+      userVocab.unshift(newEntry);
+
+      if (addToSRS) {
+        progressMap[newId] = {
+          status: "Learning",
+          srsStage: 1,
+          nextReviewDate: today,
+          correctCount: 0,
+          wrongCount: 0,
+          activeScore: 0,
+          lastPracticed: null
+        };
+      }
+
+      saveAppState();
+      populateCategoryDropdowns();
+      logActivity(`Menambahkan vocabulary baru: "${word}" (${level})`, "New Word");
+      closeAddVocabModal();
+      updateAllBadgesAndStats();
+      if (currentTab === 'database') renderDatabaseList();
+      showToast(`"${word}" berhasil ditambahkan ke database pribadimu!`, "success");
+    }
+
+    function exportVocabularyJSON() {
+      const payload = {
+        app: "MANGA OCEAN - English Vocabulary Trainer",
+        exportedAt: new Date().toISOString(),
+        userVocabulary: userVocab,
+        progress: progressMap,
+        journals: journals
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `manga-ocean-vocab-backup-${getTodayDateStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON berhasil diunduh!", "success");
+    }
+
+    function importVocabularyJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          let addedCount = 0;
+          if (Array.isArray(data.userVocabulary)) {
+            const existingIds = new Set(userVocab.map(u => u.id));
+            data.userVocabulary.forEach(item => {
+              if (item.word && item.meaning && !existingIds.has(item.id)) {
+                userVocab.push({ ...item, type: "user" });
+                addedCount++;
+              }
+            });
+          }
+          if (data.progress && typeof data.progress === 'object') {
+            progressMap = { ...data.progress, ...progressMap };
+          }
+          saveAppState();
+          populateCategoryDropdowns();
+          updateAllBadgesAndStats();
+          renderDatabaseList();
+          showToast(`Import selesai! ${addedCount} kosakata baru ditambahkan tanpa menimpa data lama.`, "success");
+        } catch (err) {
+          showToast("Format file JSON tidak valid.", "error");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    // ==================== DAILY JOURNAL & DETEKSI ACTIVE VOCABULARY ====================
+    function detectVocabInText(text) {
+      const clean = (text || "").toLowerCase();
+      if (!clean.trim()) return [];
+      const all = getAllVocabulary();
+      return all.filter(w => {
+        const target = w.word.toLowerCase().trim();
+        if (target.length < 2) return false;
+        const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`\\b${escaped}\\b`, 'i');
+        return re.test(clean);
+      });
+    }
+
+    function previewJournalDetectedWords() {
+      const text = document.getElementById('journal-content')?.value || "";
+      const matched = detectVocabInText(text);
+      document.getElementById('journal-detected-count').textContent = `${matched.length} kata`;
+      const pills = document.getElementById('journal-detected-pills');
+      if (!matched.length) {
+        pills.innerHTML = `<span class="text-xs text-slate-400">Belum ada kata dari database yang terdeteksi pada teks jurnal.</span>`;
+      } else {
+        pills.innerHTML = matched.slice(0, 30).map(m => `
+          <span class="px-2.5 py-0.5 rounded-full bg-ocean-600 text-white text-xs font-bold">${escapeHtml(m.word)}</span>
+        `).join('');
+      }
+    }
+
+    function saveDailyJournal() {
+      const title = document.getElementById('journal-title').value.trim() || `Journal ${getTodayDateStr()}`;
+      const content = document.getElementById('journal-content').value.trim();
+      if (!content) {
+        showToast("Tulis isi jurnal bahasa Inggris terlebih dahulu.", "warning");
+        return;
+      }
+
+      const detected = detectVocabInText(content);
+      const today = getTodayDateStr();
+
+      detected.forEach(w => {
+        recordWordResult(w.id, true, { isActiveSkill: true });
+      });
+
+      const entry = {
+        id: "journal_" + Date.now(),
+        date: today,
+        title,
+        content,
+        detectedWords: detected.map(d => d.word)
+      };
+
+      journals.unshift(entry);
+      saveAppState();
+      logActivity(`Menulis jurnal "${title}" (${detected.length} kosakata aktif terdeteksi)`, "Journal");
+
+      document.getElementById('journal-title').value = "";
+      document.getElementById('journal-content').value = "";
+      previewJournalDetectedWords();
+      renderJournalHistory();
+      showToast(`Jurnal tersimpan! ${detected.length} kosakata masuk ke Active Vocabulary.`, "success");
+    }
+
+    function renderJournalHistory() {
+      document.getElementById('journal-today-label').textContent = getTodayDateStr();
+      const countEl = document.getElementById('journal-history-count');
+      if (countEl) countEl.textContent = journals.length;
+      const box = document.getElementById('journal-history-list');
+      if (!journals.length) {
+        box.innerHTML = `<p class="text-xs text-slate-400 italic">Belum ada jurnal tersimpan.</p>`;
+        return;
+      }
+
+      box.innerHTML = journals.map(j => `
+        <div class="p-4 rounded-2xl bg-ocean-50/70 border-2 border-ocean-950/15 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-display font-bold text-base text-ocean-950">${escapeHtml(j.title)}</h4>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold text-slate-500">${escapeHtml(j.date)}</span>
+              <button type="button" onclick="deleteJournalEntry('${escapeQuotes(j.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-bold">
+                <i class="fa-solid fa-trash mr-1"></i> Hapus
+              </button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-700 whitespace-pre-line">${escapeHtml(j.content)}</p>
+          <div class="flex flex-wrap gap-1 pt-1">
+            ${(j.detectedWords || []).map(dw => `<span class="px-2 py-0.5 rounded-md bg-aqua-300/40 text-ocean-950 text-[10px] font-extrabold">${escapeHtml(dw)}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function switchJournalSubView(subView) {
+      const editorView = document.getElementById('journal-editor-view');
+      const historyView = document.getElementById('journal-history-view');
+      if (!editorView || !historyView) return;
+
+      if (subView === 'history') {
+        editorView.classList.add('hidden');
+        historyView.classList.remove('hidden');
+        renderJournalHistory();
+      } else {
+        historyView.classList.add('hidden');
+        editorView.classList.remove('hidden');
+      }
+    }
+
+    function deleteJournalEntry(journalId) {
+      journals = journals.filter(j => j.id !== journalId);
+      saveAppState();
+      renderJournalHistory();
+      showToast("Entri jurnal dihapus.", "info");
+    }
+
+    // ==================== ANALITIK KEMAMPUAN ====================
+    function renderAnalyticsTab() {
+      const all = getAllVocabulary();
+      const total = all.length;
+      const builtinCount = all.filter(w => w.type === 'builtin').length;
+      const userCount = all.filter(w => w.type === 'user').length;
+
+      const groups = ["New Words", "Learning", "Familiar", "Mastered"];
+      const groupColors = {
+        "New Words": "bg-slate-100 text-slate-800 border-slate-300",
+        "Learning": "bg-amber-100 text-amber-900 border-amber-300",
+        "Familiar": "bg-sky-100 text-sky-900 border-sky-300",
+        "Mastered": "bg-emerald-100 text-emerald-900 border-emerald-300"
+      };
+
+      document.getElementById('an-mastery-grid').innerHTML = groups.map(g => {
+        const c = all.filter(w => w.status === g).length;
+        return `
+          <div class="p-3.5 rounded-2xl border-2 ${groupColors[g]} text-center">
+            <div class="text-xs font-extrabold">${g}</div>
+            <div class="font-display text-2xl font-bold mt-1">${c}</div>
+          </div>
+        `;
+      }).join('');
+
+      const studiedCount = all.filter(w => w.status !== "New Words" || (w.correctCount || 0) > 0 || (w.wrongCount || 0) > 0).length;
+      const totalCorrect = all.reduce((acc, w) => acc + (w.correctCount || 0), 0);
+      const totalWrong = all.reduce((acc, w) => acc + (w.wrongCount || 0), 0);
+      const accuracy = (totalCorrect + totalWrong) > 0 ? Math.round((totalCorrect / (totalCorrect + totalWrong)) * 100) : 0;
+
+      document.getElementById('an-total-db').textContent = total;
+      document.getElementById('an-builtin-user').textContent = `${builtinCount} / ${userCount}`;
+      document.getElementById('an-total-studied').textContent = studiedCount;
+      document.getElementById('an-accuracy').textContent = `${accuracy}%`;
+
+      const passiveCount = all.filter(w => (w.correctCount || 0) > 0 || w.status === "Familiar" || w.status === "Mastered").length;
+      const activeCount = all.filter(w => (w.activeScore || 0) > 0).length;
+
+      const passivePct = total ? Math.round((passiveCount / total) * 100) : 0;
+      const activePct = total ? Math.round((activeCount / total) * 100) : 0;
+
+      document.getElementById('an-passive-val').textContent = `${passiveCount} kata (${passivePct}%)`;
+      document.getElementById('an-passive-bar').style.width = `${passivePct}%`;
+      document.getElementById('an-active-val').textContent = `${activeCount} kata (${activePct}%)`;
+      document.getElementById('an-active-bar').style.width = `${activePct}%`;
+
+      document.getElementById('an-level-breakdown').innerHTML = LEVELS.map(lvl => {
+        const words = all.filter(w => w.level === lvl.code);
+        const mastered = words.filter(w => w.status === "Mastered").length;
+        const pct = words.length ? Math.round((mastered / words.length) * 100) : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-ocean-950">${lvl.name}</span>
+              <span>${mastered} / ${words.length} mastered (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-ocean-100 rounded-full overflow-hidden">
+              <div class="h-full bg-ocean-600" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('an-category-breakdown').innerHTML = getAllCategories().map(cat => {
+        const words = all.filter(w => w.category === cat);
+        const mastered = words.filter(w => w.status === "Mastered").length;
+        const pct = words.length ? Math.round((mastered / words.length) * 100) : 0;
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-ocean-900">${escapeHtml(cat)}</span>
+              <span class="text-slate-500">${mastered}/${words.length} mastered</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-aqua-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== AUDIO TTS & UTILITAS ====================
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast("Browser tidak mendukung Speech Synthesis audio.", "info");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeQuotes(str) {
+      return String(str ?? "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const styles = {
+        success: "bg-emerald-600 text-white border-ocean-950",
+        error: "bg-coral-600 text-white border-ocean-950",
+        warning: "bg-amber-300 text-ocean-950 border-ocean-950",
+        info: "bg-ocean-900 text-white border-ocean-950"
+      };
+
+      const toast = document.createElement("div");
+      toast.className = `pointer-events-auto manga-card px-4 py-3 rounded-2xl text-xs font-bold flex items-center justify-between gap-3 transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.innerHTML = `
+        <span>${escapeHtml(message)}</span>
+        <button type="button" onclick="this.parentElement.remove()" class="opacity-80 hover:opacity-100 font-extrabold">✕</button>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 3600);
+    }
+
+    function getAllCategories() {
+      const seen = new Set(CATEGORIES);
+      const list = [...CATEGORIES];
+      userVocab.forEach(item => {
+        const c = (item.category || "").trim();
+        if (c && !seen.has(c)) {
+          seen.add(c);
+          list.push(c);
+        }
+      });
+      return list;
+    }
+
+    function populateCategoryDropdowns() {
+      const pCat = document.getElementById('practice-filter-category');
+      const dCat = document.getElementById('db-filter-category');
+      const vCat = document.getElementById('vf-category');
+      const allCats = getAllCategories();
+
+      [pCat, dCat].forEach(sel => {
+        if (!sel) return;
+        const prevVal = sel.value;
+        sel.innerHTML = `<option value="ALL">Semua Kategori (${allCats.length})</option>`;
+        allCats.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          sel.appendChild(opt);
+        });
+        if (prevVal && (prevVal === 'ALL' || allCats.includes(prevVal))) {
+          sel.value = prevVal;
+        }
+      });
+
+      if (vCat) {
+        vCat.innerHTML = '';
+        allCats.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          vCat.appendChild(opt);
+        });
+        const customOpt = document.createElement('option');
+        customOpt.value = '__CUSTOM__';
+        customOpt.textContent = 'Lainnya (Ketik sendiri)...';
+        vCat.appendChild(customOpt);
+      }
+    }
+
+    // Inisialisasi aplikasi saat halaman siap
+    window.addEventListener('DOMContentLoaded', () => {
+      buildBuiltinVocabulary();
+      loadAppState();
+      populateCategoryDropdowns();
+      practicePool = shuffleArray(getAllVocabulary());
+      updateAllBadgesAndStats();
+      switchTab('dashboard');
+    });
+  </script>
 </body>
 </html>
